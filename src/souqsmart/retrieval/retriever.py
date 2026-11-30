@@ -1,4 +1,6 @@
 
+from functools import lru_cache
+
 from google.genai import types
 
 from souqsmart.retrieval.vector_store import (
@@ -18,19 +20,9 @@ def _normalize_product_name(value: str) -> str:
     return " ".join(value.split())
 
 
-def _infer_exact_product_name(query: str) -> str | None:
-    """
-    Infer an exact catalog product name only when the full name
-    is explicitly present in the user's query.
-
-    If catalog metadata cannot be accessed, return None and allow
-    semantic retrieval to continue normally.
-    """
-    query_normalized = _normalize_product_name(query)
-
-    if not query_normalized:
-        return None
-
+@lru_cache(maxsize=1)
+def _load_catalog_product_names() -> tuple[str, ...] | None:
+    """Load catalog names once per process; the vector index is static at runtime."""
     try:
         catalog = collection.get(include=["metadatas"])
     except Exception:
@@ -40,7 +32,6 @@ def _infer_exact_product_name(query: str) -> str | None:
         return None
 
     metadatas = catalog.get("metadatas")
-
     if not isinstance(metadatas, list):
         return None
 
@@ -49,16 +40,27 @@ def _infer_exact_product_name(query: str) -> str | None:
         for metadata in metadatas
         if isinstance(metadata, dict) and metadata.get("name")
     }
+    return tuple(sorted(names))
+
+
+def _infer_exact_product_name(query: str) -> str | None:
+    """Infer an exact catalog product name from cached vector metadata."""
+    query_normalized = _normalize_product_name(query)
+    if not query_normalized:
+        return None
+
+    names = _load_catalog_product_names()
+    if names is None:
+        return None
 
     matches = [
-        name
-        for name in names
-        if (
-            _normalize_product_name(name)
-            and _normalize_product_name(name) in query_normalized
-        )
+        name for name in names
+        if _normalize_product_name(name)
+        and _normalize_product_name(name) in query_normalized
     ]
 
+    # No exact catalog-name match is normal for descriptive/semantic queries.
+    # In that case, keep retrieval semantic instead of indexing an empty list.
     if not matches:
         return None
 
@@ -71,15 +73,12 @@ def _infer_exact_product_name(query: str) -> str | None:
     return matches[0]
 
 
-def embed_query(query: str) -> list[float]:
-    """Convert a user query into a retrieval embedding."""
-
-    if not query or not query.strip():
-        raise ValueError("Query cannot be empty.")
-
+@lru_cache(maxsize=256)
+def _cached_query_embedding(normalized_query: str) -> tuple[float, ...]:
+    """Cache query vectors only; live offer prices are never cached here."""
     response = gemini_client.models.embed_content(
         model=EMBEDDING_MODEL,
-        contents=query,
+        contents=normalized_query,
         config=types.EmbedContentConfig(
             task_type="RETRIEVAL_QUERY",
             output_dimensionality=EMBEDDING_DIMENSIONS,
@@ -90,11 +89,19 @@ def embed_query(query: str) -> list[float]:
         raise RuntimeError("Query embedding was not generated.")
 
     vector = response.embeddings[0].values
-
     if len(vector) != EMBEDDING_DIMENSIONS:
         raise ValueError("Unexpected query embedding dimensions.")
 
-    return vector
+    return tuple(vector)
+
+
+def embed_query(query: str) -> list[float]:
+    """Convert a user query into a cached retrieval embedding."""
+    if not query or not query.strip():
+        raise ValueError("Query cannot be empty.")
+
+    normalized_query = " ".join(query.split())
+    return list(_cached_query_embedding(normalized_query))
 
 
 def retrieve_products(

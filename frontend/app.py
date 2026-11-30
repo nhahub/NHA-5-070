@@ -253,6 +253,9 @@ def absorb_tool_results(tool_results: list[dict]) -> None:
         records = item.get("results") or []
         if item.get("tool") == "search_products" and isinstance(records, list):
             st.session_state.latest_products = records
+            # A new search changes the product set; do not leave an older
+            # comparison visible as if it belonged to the new search.
+            st.session_state.latest_comparison = []
         elif item.get("tool") == "compare_products" and isinstance(records, list):
             st.session_state.latest_comparison = records
 

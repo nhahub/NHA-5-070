@@ -1,9 +1,11 @@
 from datetime import datetime
+import math
 
 import pandas as pd
 
 
 REQUIRED_COLUMNS = {
+    "price",
     "price_checked_at",
     "availability",
     "final_verification_status",
@@ -21,16 +23,16 @@ def evaluate_offer_quality(
     offers: pd.DataFrame,
     now: datetime | pd.Timestamp | None = None,
 ) -> pd.DataFrame:
-    """
-    Evaluate offer eligibility based on verification, price freshness,
-    and availability.
+    """Evaluate whether offers are safe to use for current-price decisions.
 
     Fresh: 0-3 days inclusive.
     Aging: >3 and <=7 days (eligible, but requires price reconfirmation).
     Stale: >7 days (excluded).
 
-    Missing, invalid, timezone-naive, or future timestamps are excluded.
-    Only verified and available offers are eligible.
+    An offer is eligible only when its price is numeric, finite, and positive;
+    its verification status is verified; its timestamp is valid, timezone-aware,
+    and not in the future; and its availability is explicitly available.
+    Historical-only prices are always excluded.
     """
 
     result = offers.copy()
@@ -45,47 +47,66 @@ def evaluate_offer_quality(
                 result[column] = pd.Series(dtype=bool)
             else:
                 result[column] = pd.Series(dtype=float)
-
         return result
 
     missing_columns = REQUIRED_COLUMNS - set(result.columns)
-
     if missing_columns:
         raise ValueError(
             f"Missing required columns: {sorted(missing_columns)}"
         )
 
-    reference_time = pd.Timestamp.now(tz="UTC") if now is None else pd.Timestamp(now)
+    reference_time = (
+        pd.Timestamp.now(tz="UTC")
+        if now is None
+        else pd.Timestamp(now)
+    )
 
     if pd.isna(reference_time) or reference_time.tzinfo is None:
         raise ValueError("now must be a valid timezone-aware datetime.")
 
     reference_time = reference_time.tz_convert("UTC")
 
-    def evaluate_row(row):
-        reasons = []
+    def evaluate_row(row: pd.Series) -> pd.Series:
+        reasons: list[str] = []
 
-        # 0. Historical snapshots are never eligible for current-price decisions.
+        # 0. Price validity: reject missing, non-numeric, non-finite,
+        # zero, and negative prices before any commercial use.
+        try:
+            numeric_price = pd.to_numeric(row["price"], errors="coerce")
+            valid_price = (
+                not pd.isna(numeric_price)
+                and math.isfinite(float(numeric_price))
+                and float(numeric_price) > 0
+            )
+        except (TypeError, ValueError, OverflowError):
+            valid_price = False
+
+        if not valid_price:
+            reasons.append("invalid_price")
+
+        # 1. Historical snapshots are never eligible for current-price decisions.
         price_validity = str(row.get("price_validity", "")).strip().upper()
         if price_validity == "HISTORICAL_ONLY":
             reasons.append("historical_price_only")
 
-        # 1. Verification
+        # 2. Verification
         verification = str(
             row["final_verification_status"]
         ).strip().lower()
-
-        if verification != "verified":
+        if verification == "aggregator_matched":
+            reasons.append("aggregator_only_verification")
+        elif verification == "pending_source_verification":
+            reasons.append("source_verification_missing")
+        elif verification != "verified":
             reasons.append("unverified")
 
-        # 2. Price timestamp and freshness
+        # 3. Price timestamp and freshness
         timestamp = row["price_checked_at"]
         price_age_days = None
         freshness_status = "Invalid"
 
         try:
             checked_at = pd.Timestamp(timestamp)
-
             if pd.isna(checked_at) or checked_at.tzinfo is None:
                 raise ValueError("Invalid or timezone-naive timestamp.")
 
@@ -108,28 +129,25 @@ def evaluate_offer_quality(
         except (TypeError, ValueError, OverflowError):
             reasons.append("invalid_price_timestamp")
 
-        # 3. Availability
-        availability = str(
-            row["availability"]
-        ).strip().lower()
-
+        # 4. Availability
+        availability = str(row["availability"]).strip().lower()
         if availability == "out_of_stock":
             reasons.append("out_of_stock")
         elif availability != "available":
             reasons.append("availability_unknown")
 
-        return pd.Series({
-            "price_age_days": price_age_days,
-            "freshness_status": freshness_status,
-            "eligible": len(reasons) == 0,
-            "exclusion_reasons": reasons,
-        })
+        return pd.Series(
+            {
+                "price_age_days": price_age_days,
+                "freshness_status": freshness_status,
+                "eligible": len(reasons) == 0,
+                "exclusion_reasons": reasons,
+            }
+        )
 
     evaluated = result.apply(evaluate_row, axis=1)
-
     for column in evaluated.columns:
         result[column] = evaluated[column]
 
     result["eligible"] = result["eligible"].astype(bool)
-
     return result

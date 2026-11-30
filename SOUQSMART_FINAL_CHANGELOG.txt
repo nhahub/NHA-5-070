@@ -1,0 +1,36 @@
+SouqSmart final integrated build — 2026-11-30
+
+Included project state:
+- Existing FastAPI backend, Streamlit dashboard, Gemini agent, RAG retrieval, ChromaDB, recommendation scoring, and catalog.
+- Existing Waffari commercial isolation, compare NaN normalization, multi-turn tests, dashboard stale-comparison reset, retrieval cache and fallback bug fix.
+- Existing verification-provenance rules: aggregator-level matches are not merchant-verified.
+
+Final implementation added:
+1. src/souqsmart/data/merchant_verification.py
+   - Fetches direct product URLs from the Waffari discovery audit.
+   - Parses Schema.org Product/Offer JSON-LD only.
+   - Checks merchant domain/store, product identity, RAM, storage, network, EGP price, and stock state.
+   - Fails closed on aggregator URLs, missing evidence, mismatch, blocked pages, and unknown stock.
+2. catalog_service.py
+   - Applies merchant evidence only when both source_product_id and exact source_url match.
+   - Replaces discovery price/time/availability only for a fully verified merchant offer.
+3. scripts/verify_merchant_offers.py
+   - Standalone merchant audit refresh.
+4. scripts/evaluate_budget_recommendations.py
+   - Refreshes merchant pages automatically by default, then creates aggregate and row-level reports.
+   - `--skip-merchant-refresh` uses the saved audit.
+5. Added deterministic tests for merchant page verification and exact audit binding.
+6. Added requirements.txt and README_FINAL.md.
+
+Validation performed in this build environment:
+- 27 targeted tests passed: merchant verification, catalog service, and offer quality.
+- Budget evaluation with saved baseline audit: BLOCKED_NO_ELIGIBLE_DATA, 64 rows, 0 eligible offers.
+- Full test collection could not run in this build environment because google-genai and chromadb are not installed. No claim is made that the complete suite was re-run here.
+- Live merchant URLs were not successfully verified in this build environment. The online refresh is executed by the included script in the user's network-enabled project environment; pages that cannot be independently checked remain pending.
+
+Preserved performance/UI fixes in the integrated package:
+- Cached catalog product-name metadata and query embeddings (query vectors only; live offer prices are not cached).
+- Exact-product inference safely falls back to semantic retrieval when no exact name is found.
+- Streamlit clears stale comparison results when a new product search is returned.
+- Comparison output normalizes missing offer values to None rather than NaN.
+- Retrieval benchmark script and regression tests are included.

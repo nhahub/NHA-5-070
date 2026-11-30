@@ -1,0 +1,2 @@
+status,raw_offer_rows,eligible_offer_rows,eligible_canonical_products,exclusion_summary
+BLOCKED_NO_ELIGIBLE_DATA,64,0,0,unverified:58;stale_price:51;availability_unknown:20;aggregator_only_verification:6;out_of_stock:1

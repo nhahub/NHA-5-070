@@ -1,0 +1,36 @@
+SouqSmart verification-provenance patch
+
+Replace the files in this archive at the project root, preserving paths.
+
+Files included:
+- src/souqsmart/data/catalog_service.py
+- src/souqsmart/data/offer_quality.py
+- tests/test_catalog_service.py
+- tests/test_offer_quality.py
+- notebooks/01_catalog_exploration.ipynb
+- scripts/evaluate_budget_recommendations.py
+
+Behavior changes:
+1. A record marked verified on an aggregator_product_page with
+   product_page_requires_offer_check is exposed to the application as
+   final_verification_status=aggregator_matched, not verified.
+2. A commercial verified status now requires explicit provenance:
+   source_type=merchant_offer_page and
+   url_status=merchant_offer_verified.
+3. Incomplete/legacy provenance fails closed as
+   pending_source_verification.
+4. Waffari records remain unverified and are tagged as aggregator-origin data.
+5. Offer quality reports aggregator_only_verification separately.
+6. If no eligible offers exist, the budget evaluation writes a diagnostic
+   BLOCKED_NO_ELIGIBLE_DATA report rather than reporting recommendation quality
+   as a failed model score.
+7. The notebook preserves aggregator match evidence instead of erasing it.
+
+No catalog prices, timestamps, availability values, or raw audit CSV records
+are modified by this patch.
+
+Validation performed in the patch-generation environment:
+- pytest tests/test_catalog_service.py tests/test_offer_quality.py: 19 passed
+- Budget evaluation: BLOCKED_NO_ELIGIBLE_DATA with 64 rows, 0 eligible rows.
+- Full suite could not be collected in this environment because chromadb and
+  google.genai are not installed. Re-run the full suite in the project's .venv.

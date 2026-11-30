@@ -153,4 +153,21 @@ def compare_products(
 
     result = result.sort_values("_order").drop(columns="_order")
 
+    # Convert missing commercial values to JSON-safe None. A left merge
+    # produces NaN for products that have no eligible verified offer.
+    commercial_output_columns = [
+        "price",
+        "normalized_store",
+        "availability",
+        "price_checked_at",
+        "spec_score",
+        "value_score",
+        "price_difference_from_lowest",
+    ]
+    for column in commercial_output_columns:
+        if column in result.columns:
+            result[column] = result[column].astype(object).where(
+                pd.notna(result[column]), None
+            )
+
     return result.to_dict(orient="records")

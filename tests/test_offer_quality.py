@@ -115,3 +115,21 @@ def test_empty_dataframe_returns_expected_columns():
     assert "freshness_status" in result.columns
     assert "price_age_days" in result.columns
     assert "exclusion_reasons" in result.columns
+
+
+def test_aggregator_match_is_not_commercially_eligible():
+    result = evaluate_one(make_offer(
+        final_verification_status="aggregator_matched"
+    ))
+
+    assert result["eligible"] == False
+    assert "aggregator_only_verification" in result["exclusion_reasons"]
+
+
+def test_missing_merchant_provenance_is_not_commercially_eligible():
+    result = evaluate_one(make_offer(
+        final_verification_status="pending_source_verification"
+    ))
+
+    assert result["eligible"] == False
+    assert "source_verification_missing" in result["exclusion_reasons"]

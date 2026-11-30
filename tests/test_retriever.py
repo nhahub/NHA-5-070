@@ -7,6 +7,15 @@ import pytest
 from souqsmart.retrieval import retriever
 
 
+@pytest.fixture(autouse=True)
+def clear_retriever_caches():
+    retriever._cached_query_embedding.cache_clear()
+    retriever._load_catalog_product_names.cache_clear()
+    yield
+    retriever._cached_query_embedding.cache_clear()
+    retriever._load_catalog_product_names.cache_clear()
+
+
 @pytest.fixture
 def mock_collection(monkeypatch):
     collection = Mock()
@@ -90,6 +99,35 @@ def test_embed_query_generates_embedding(
 
     assert call_args.kwargs["model"] == retriever.EMBEDDING_MODEL
     assert call_args.kwargs["contents"] == "Samsung smartphone"
+
+
+def test_embed_query_reuses_cached_embedding_for_normalized_query(
+    mock_embedding_client,
+):
+    expected_vector = [0.2] * retriever.EMBEDDING_DIMENSIONS
+    mock_embedding_client.models.embed_content.return_value = SimpleNamespace(
+        embeddings=[SimpleNamespace(values=expected_vector)]
+    )
+
+    first = retriever.embed_query("Samsung smartphone")
+    second = retriever.embed_query("  Samsung   smartphone  ")
+
+    assert first == expected_vector
+    assert second == expected_vector
+    mock_embedding_client.models.embed_content.assert_called_once()
+
+
+def test_inferred_product_names_are_loaded_once_per_process(
+    mock_collection,
+):
+    mock_collection.get.return_value = {
+        "metadatas": [{"name": "Samsung Galaxy A17"}]
+    }
+
+    retriever._infer_exact_product_name("Samsung Galaxy A17")
+    retriever._infer_exact_product_name("Please compare Samsung Galaxy A17")
+
+    mock_collection.get.assert_called_once_with(include=["metadatas"])
 
 
 @pytest.mark.parametrize(
@@ -453,3 +491,15 @@ def test_retrieve_products_returns_empty_when_no_matches(
     )
 
     assert result == []
+
+
+def test_infer_exact_product_name_returns_none_for_non_exact_query(monkeypatch):
+    monkeypatch.setattr(
+        retriever,
+        "_load_catalog_product_names",
+        lambda: ("Samsung Galaxy A17", "Samsung Galaxy A37"),
+    )
+
+    assert retriever._infer_exact_product_name(
+        "Samsung smartphone with 5G, 8GB RAM and 256GB storage"
+    ) is None

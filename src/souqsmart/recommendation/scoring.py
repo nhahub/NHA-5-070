@@ -1,4 +1,6 @@
 
+import math
+
 import pandas as pd
 
 from souqsmart.data.offer_quality import evaluate_offer_quality
@@ -48,7 +50,7 @@ def add_value_scores(products: pd.DataFrame) -> pd.DataFrame:
     )
 
     candidates = candidates[
-        candidates["price"].notna()
+        candidates["price"].map(math.isfinite)
         & (candidates["price"] > 0)
     ].copy()
 
@@ -112,7 +114,7 @@ def recommend_products(
     reconfirmed before purchase.
     """
 
-    if budget <= 0:
+    if not math.isfinite(budget) or budget <= 0:
         raise ValueError("Budget must be greater than zero.")
 
     if top_n < 1:
@@ -155,7 +157,7 @@ def recommend_products(
     )
 
     candidates = candidates[
-        candidates["price"].notna()
+        candidates["price"].map(math.isfinite)
         & (candidates["price"] > 0)
         & (candidates["price"] <= budget)
     ].copy()
