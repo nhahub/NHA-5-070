@@ -1,0 +1,11 @@
+﻿test_id,query,top_k,retrieved_count,expected_count,relevant_hits,precision_at_k,returned_precision,recall_at_k,mrr,response_time_seconds,retrieved_product_ids
+RAG-01,Find smartphones that support 5G,20,20,20,20,1.0,1.0,1.0,1.0,1.4231234999606386,"PHN-024, PHN-046, PHN-032, PHN-039, PHN-026, PHN-037, PHN-007, PHN-017, PHN-028, PHN-014, PHN-045, PHN-008, PHN-047, PHN-042, PHN-002, PHN-016, PHN-010, PHN-044, PHN-009, PHN-001"
+RAG-02,"Samsung smartphones with 5G, at least 8GB RAM and 256GB storage",10,6,6,6,0.6,1.0,1.0,1.0,0.6206188999931328,"PHN-014, PHN-010, PHN-007, PHN-001, PHN-002, PHN-008"
+RAG-03,Samsung 4G smartphones with at least 8GB RAM and 256GB storage,10,4,4,4,0.4,1.0,1.0,1.0,0.5786912000039592,"PHN-015, PHN-013, PHN-033, PHN-029"
+RAG-04,Xiaomi smartphones with 5G and 256GB storage,10,2,2,2,0.2,1.0,1.0,1.0,0.6413439000025392,"PHN-039, PHN-032"
+RAG-05,Honor smartphones with 5G connectivity,10,3,3,3,0.3,1.0,1.0,1.0,0.7772271999856457,"PHN-017, PHN-028, PHN-044"
+RAG-06,"Motorola smartphones with 12GB RAM, 256GB storage and 5G",10,2,2,2,0.2,1.0,1.0,1.0,0.5128068000194617,"PHN-045, PHN-046"
+RAG-07,OPPO smartphones with 5G and 256GB storage,10,2,2,2,0.2,1.0,1.0,1.0,0.7015849000308663,"PHN-026, PHN-016"
+RAG-08,Samsung smartphones with at least 8GB RAM and 256GB storage,15,10,10,10,0.6666666666666666,1.0,1.0,1.0,0.8715126999886706,"PHN-013, PHN-015, PHN-007, PHN-033, PHN-014, PHN-010, PHN-001, PHN-002, PHN-008, PHN-029"
+RAG-09,Find smartphones with exactly 4GB RAM and 128GB storage,10,5,5,5,0.5,1.0,1.0,1.0,0.7233126999926753,"PHN-019, PHN-020, PHN-022, PHN-011, PHN-037"
+RAG-10,Honor X7E smartphones with 4G connectivity,10,2,2,2,0.2,1.0,1.0,1.0,0.6469484000117518,"PHN-005, PHN-012"

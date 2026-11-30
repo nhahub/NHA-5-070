@@ -1,0 +1,175 @@
+[
+  {
+    "test_id": "RAG-01",
+    "query": "Find smartphones that support 5G",
+    "top_k": 20,
+    "filters": {},
+    "relevant_product_ids": [
+      "PHN-009",
+      "PHN-017",
+      "PHN-028",
+      "PHN-044",
+      "PHN-024",
+      "PHN-045",
+      "PHN-046",
+      "PHN-026",
+      "PHN-016",
+      "PHN-014",
+      "PHN-042",
+      "PHN-047",
+      "PHN-007",
+      "PHN-008",
+      "PHN-002",
+      "PHN-010",
+      "PHN-001",
+      "PHN-032",
+      "PHN-039",
+      "PHN-037"
+    ]
+  },
+  {
+    "test_id": "RAG-02",
+    "query": "Samsung smartphones with 5G, at least 8GB RAM and 256GB storage",
+    "top_k": 10,
+    "filters": {
+      "brand": "Samsung",
+      "min_ram_gb": 8,
+      "min_storage_gb": 256,
+      "network": "5G"
+    },
+    "relevant_product_ids": [
+      "PHN-007",
+      "PHN-008",
+      "PHN-014",
+      "PHN-002",
+      "PHN-010",
+      "PHN-001"
+    ]
+  },
+  {
+    "test_id": "RAG-03",
+    "query": "Samsung 4G smartphones with at least 8GB RAM and 256GB storage",
+    "top_k": 10,
+    "filters": {
+      "brand": "Samsung",
+      "min_ram_gb": 8,
+      "min_storage_gb": 256,
+      "network": "4G"
+    },
+    "relevant_product_ids": [
+      "PHN-013",
+      "PHN-015",
+      "PHN-033",
+      "PHN-029"
+    ]
+  },
+  {
+    "test_id": "RAG-04",
+    "query": "Xiaomi smartphones with 5G and 256GB storage",
+    "top_k": 10,
+    "filters": {
+      "brand": "Xiaomi",
+      "min_storage_gb": 256,
+      "network": "5G"
+    },
+    "relevant_product_ids": [
+      "PHN-032",
+      "PHN-039"
+    ]
+  },
+  {
+    "test_id": "RAG-05",
+    "query": "Honor smartphones with 5G connectivity",
+    "top_k": 10,
+    "filters": {
+      "brand": "Honor",
+      "network": "5G"
+    },
+    "relevant_product_ids": [
+      "PHN-017",
+      "PHN-028",
+      "PHN-044"
+    ]
+  },
+  {
+    "test_id": "RAG-06",
+    "query": "Motorola smartphones with 12GB RAM, 256GB storage and 5G",
+    "top_k": 10,
+    "filters": {
+      "brand": "Motorola",
+      "min_ram_gb": 12,
+      "min_storage_gb": 256,
+      "network": "5G"
+    },
+    "relevant_product_ids": [
+      "PHN-045",
+      "PHN-046"
+    ]
+  },
+  {
+    "test_id": "RAG-07",
+    "query": "OPPO smartphones with 5G and 256GB storage",
+    "top_k": 10,
+    "filters": {
+      "brand": "OPPO",
+      "min_storage_gb": 256,
+      "network": "5G"
+    },
+    "relevant_product_ids": [
+      "PHN-026",
+      "PHN-016"
+    ]
+  },
+  {
+    "test_id": "RAG-08",
+    "query": "Samsung smartphones with at least 8GB RAM and 256GB storage",
+    "top_k": 15,
+    "filters": {
+      "brand": "Samsung",
+      "min_ram_gb": 8,
+      "min_storage_gb": 256
+    },
+    "relevant_product_ids": [
+      "PHN-007",
+      "PHN-008",
+      "PHN-015",
+      "PHN-013",
+      "PHN-014",
+      "PHN-033",
+      "PHN-002",
+      "PHN-010",
+      "PHN-001",
+      "PHN-029"
+    ]
+  },
+  {
+    "test_id": "RAG-09",
+    "query": "Find smartphones with exactly 4GB RAM and 128GB storage",
+    "top_k": 10,
+    "filters": {
+      "exact_ram_gb": 4,
+      "exact_storage_gb": 128
+    },
+    "relevant_product_ids": [
+      "PHN-020",
+      "PHN-011",
+      "PHN-022",
+      "PHN-019",
+      "PHN-037"
+    ]
+  },
+  {
+    "test_id": "RAG-10",
+    "query": "Honor X7E smartphones with 4G connectivity",
+    "top_k": 10,
+    "filters": {
+      "brand": "Honor",
+      "model": "Honor X7E",
+      "network": "4G"
+    },
+    "relevant_product_ids": [
+      "PHN-005",
+      "PHN-012"
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+﻿test_id,query,catalog_products,ground_truth_relevant,catalog_unknown,retrieved_products,retrieval_latency_seconds,ndcg_at_5,ndcg_at_10,first_relevant_rank,mrr
+Q1,"I need a phone with high RAM, plenty of storage and 5G connectivity",44,12,0,44,0.7378368000063347,1.0,1.0,1,1.0
+Q2,Find me a future-proof smartphone for multitasking and storing lots of files,44,21,0,44,0.47880449998774566,1.0,1.0,1,1.0
+Q3,I want a 5G phone with at least 8GB memory and enough space for apps and media,44,13,0,44,0.37493069999618456,1.0,1.0,1,1.0
+Q4,Show smartphones suitable for heavy app usage with large internal storage and 5G,44,12,0,44,0.35796470000059344,1.0,0.9363792118010483,1,1.0
+Q5,"Recommend phones with strong memory capacity, generous storage and fast mobile connectivity",44,21,0,44,0.3796083999914117,1.0,1.0,1,1.0

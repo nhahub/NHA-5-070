@@ -1,0 +1,172 @@
+
+{
+  "Q1": {
+    "query": "I need a phone with high RAM, plenty of storage and 5G connectivity",
+    "hard_constraints": {
+      "min_ram_gb": 8,
+      "min_storage_gb": 256,
+      "network": "5G"
+    },
+    "preferences": {
+      "ram": "higher"
+    },
+    "rubric": {
+      "3": "Meets all hard constraints and has 12GB RAM",
+      "2": "Meets all hard constraints and has 8GB RAM",
+      "1": "Meets hard constraints but has weak preference satisfaction",
+      "0": "Violates at least one hard constraint"
+    },
+    "judgments": [
+      {"product_id": "PHN-017", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-045", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-046", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-016", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-008", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-002", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-010", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-001", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-024", "grade": 2, "reason": "8GB RAM"},
+      {"product_id": "PHN-026", "grade": 2, "reason": "8GB RAM"},
+      {"product_id": "PHN-014", "grade": 2, "reason": "8GB RAM"},
+      {"product_id": "PHN-007", "grade": 2, "reason": "8GB RAM"}
+    ]
+  },
+  "Q2": {
+    "query": "Find me a future-proof smartphone for multitasking and storing lots of files",
+    "hard_constraints": {
+      "min_ram_gb": 8,
+      "min_storage_gb": 256
+    },
+    "preferences": {
+      "ram": "higher"
+    },
+    "rubric": {
+      "3": "Meets all hard constraints and has 12GB RAM",
+      "2": "Meets all hard constraints and has 8GB RAM",
+      "1": "Meets hard constraints but has weak preference satisfaction",
+      "0": "Violates at least one hard constraint"
+    },
+    "judgments": [
+      {"product_id": "PHN-029", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-017", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-045", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-046", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-016", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-008", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-002", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-010", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-001", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-040", "grade": 2, "reason": "8GB RAM"},
+      {"product_id": "PHN-038", "grade": 2, "reason": "8GB RAM"},
+      {"product_id": "PHN-024", "grade": 2, "reason": "8GB RAM"},
+      {"product_id": "PHN-025", "grade": 2, "reason": "8GB RAM"},
+      {"product_id": "PHN-026", "grade": 2, "reason": "8GB RAM"},
+      {"product_id": "PHN-033", "grade": 2, "reason": "8GB RAM"},
+      {"product_id": "PHN-013", "grade": 2, "reason": "8GB RAM"},
+      {"product_id": "PHN-014", "grade": 2, "reason": "8GB RAM"},
+      {"product_id": "PHN-015", "grade": 2, "reason": "8GB RAM"},
+      {"product_id": "PHN-007", "grade": 2, "reason": "8GB RAM"},
+      {"product_id": "PHN-041", "grade": 2, "reason": "8GB RAM"},
+      {"product_id": "PHN-027", "grade": 2, "reason": "8GB RAM"}
+    ]
+  },
+  "Q3": {
+    "query": "I want a 5G phone with at least 8GB memory and enough space for apps and media",
+    "hard_constraints": {
+      "min_ram_gb": 8,
+      "min_storage_gb": 128,
+      "network": "5G"
+    },
+    "preferences": {},
+    "rubric": {
+      "3": "Meets all hard constraints",
+      "0": "Violates at least one hard constraint"
+    },
+    "judgments": [
+      {"product_id": "PHN-017", "grade": 3, "reason": "Meets all hard constraints"},
+      {"product_id": "PHN-045", "grade": 3, "reason": "Meets all hard constraints"},
+      {"product_id": "PHN-046", "grade": 3, "reason": "Meets all hard constraints"},
+      {"product_id": "PHN-016", "grade": 3, "reason": "Meets all hard constraints"},
+      {"product_id": "PHN-008", "grade": 3, "reason": "Meets all hard constraints"},
+      {"product_id": "PHN-002", "grade": 3, "reason": "Meets all hard constraints"},
+      {"product_id": "PHN-010", "grade": 3, "reason": "Meets all hard constraints"},
+      {"product_id": "PHN-001", "grade": 3, "reason": "Meets all hard constraints"},
+      {"product_id": "PHN-024", "grade": 3, "reason": "Meets all hard constraints"},
+      {"product_id": "PHN-026", "grade": 3, "reason": "Meets all hard constraints"},
+      {"product_id": "PHN-014", "grade": 3, "reason": "Meets all hard constraints"},
+      {"product_id": "PHN-007", "grade": 3, "reason": "Meets all hard constraints"},
+      {"product_id": "PHN-028", "grade": 3, "reason": "Meets all hard constraints"}
+    ]
+  },
+  "Q4": {
+    "query": "Show smartphones suitable for heavy app usage with large internal storage and 5G",
+    "hard_constraints": {
+      "min_ram_gb": 8,
+      "min_storage_gb": 256,
+      "network": "5G"
+    },
+    "preferences": {
+      "ram": "higher"
+    },
+    "rubric": {
+      "3": "Meets all hard constraints and has 12GB RAM",
+      "2": "Meets all hard constraints and has 8GB RAM",
+      "1": "Meets hard constraints but has weak preference satisfaction",
+      "0": "Violates at least one hard constraint"
+    },
+    "judgments": [
+      {"product_id": "PHN-017", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-045", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-046", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-016", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-008", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-002", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-010", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-001", "grade": 3, "reason": "12GB RAM"},
+      {"product_id": "PHN-024", "grade": 2, "reason": "8GB RAM"},
+      {"product_id": "PHN-026", "grade": 2, "reason": "8GB RAM"},
+      {"product_id": "PHN-014", "grade": 2, "reason": "8GB RAM"},
+      {"product_id": "PHN-007", "grade": 2, "reason": "8GB RAM"}
+    ]
+  },
+  "Q5": {
+    "query": "Recommend phones with strong memory capacity, generous storage and fast mobile connectivity",
+    "hard_constraints": {
+      "min_ram_gb": 8,
+      "min_storage_gb": 256
+    },
+    "preferences": {
+      "ram": "higher",
+      "network": "5G"
+    },
+    "rubric": {
+      "3": "Meets hard constraints and both preferences: 12GB RAM and 5G",
+      "2": "Meets hard constraints and one preference only",
+      "1": "Meets hard constraints but neither preference",
+      "0": "Violates at least one hard constraint"
+    },
+    "judgments": [
+      {"product_id": "PHN-017", "grade": 3, "reason": "12GB RAM and 5G"},
+      {"product_id": "PHN-045", "grade": 3, "reason": "12GB RAM and 5G"},
+      {"product_id": "PHN-046", "grade": 3, "reason": "12GB RAM and 5G"},
+      {"product_id": "PHN-016", "grade": 3, "reason": "12GB RAM and 5G"},
+      {"product_id": "PHN-008", "grade": 3, "reason": "12GB RAM and 5G"},
+      {"product_id": "PHN-002", "grade": 3, "reason": "12GB RAM and 5G"},
+      {"product_id": "PHN-010", "grade": 3, "reason": "12GB RAM and 5G"},
+      {"product_id": "PHN-001", "grade": 3, "reason": "12GB RAM and 5G"},
+      {"product_id": "PHN-029", "grade": 2, "reason": "12GB RAM but 4G"},
+      {"product_id": "PHN-024", "grade": 2, "reason": "8GB RAM and 5G"},
+      {"product_id": "PHN-026", "grade": 2, "reason": "8GB RAM and 5G"},
+      {"product_id": "PHN-014", "grade": 2, "reason": "8GB RAM and 5G"},
+      {"product_id": "PHN-007", "grade": 2, "reason": "8GB RAM and 5G"},
+      {"product_id": "PHN-040", "grade": 1, "reason": "8GB RAM and 4G"},
+      {"product_id": "PHN-038", "grade": 1, "reason": "8GB RAM and 4G"},
+      {"product_id": "PHN-025", "grade": 1, "reason": "8GB RAM and 4G"},
+      {"product_id": "PHN-033", "grade": 1, "reason": "8GB RAM and 4G"},
+      {"product_id": "PHN-013", "grade": 1, "reason": "8GB RAM and 4G"},
+      {"product_id": "PHN-015", "grade": 1, "reason": "8GB RAM and 4G"},
+      {"product_id": "PHN-041", "grade": 1, "reason": "8GB RAM and 4G"},
+      {"product_id": "PHN-027", "grade": 1, "reason": "8GB RAM and 4G"}
+    ]
+  }
+}

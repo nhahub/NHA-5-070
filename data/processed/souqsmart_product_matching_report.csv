@@ -1,0 +1,170 @@
+﻿source_product_id,kolasaar_product,brand,parsed_ram_gb,parsed_storage_gb,parsed_network,canonical_product_id,canonical_product_name,match_similarity,match_status,candidate_count
+honor-x5c-plus-128,"Honor X5c Plus Smartphone, 128GB, 4GB RAM, 4G Network - Black",Honor,4.0,128.0,4G,,,0.0,NO_MATCH,0
+honor-x7e-128-2,"Honor X7E Smartphone, 4G, Dual SIM, 128 GB, 6 GB - Blue",Honor,6.0,128.0,4G,PHN-012,Honor X7E,1.0,AUTO_MATCH,1
+xiaomi-redmi-a7-pro-128,Redmi A7 Pro Dual SIM 4G 128GB/4GB - Mist Blue,Xiaomi,4.0,128.0,4G,,,0.0,NO_MATCH,0
+samsung-galaxy-a17-256-3,"Samsung Galaxy A17 Dual SIM, 4 G LTE Smartphone, 256GB, 8GB RAM - Grey",Samsung,8.0,256.0,4G,PHN-013,Samsung Galaxy A17,0.833,REVIEW,1
+samsung-galaxy-a17-256,Samsung Galaxy A17 4G - 8GB Ram - 256GB - Black,Samsung,8.0,256.0,4G,PHN-013,Samsung Galaxy A17,1.0,AUTO_MATCH,1
+oppo-a6x-128,OPPO A6x Dual SIM 4G Ice Blue 4GB RAM 128GB - Middle East Version,Oppo,4.0,128.0,4G,PHN-020,OPPO A6X,1.0,AUTO_MATCH,1
+samsung-galaxy-a07-64,"Samsung Galaxy A07 Smartphone, 64GB, 4GB RAM, 4G LTE - Dark Green",Samsung,4.0,64.0,4G,,,0.0,NO_MATCH,0
+honor-play-128,Honor Play 20A Dual SIM 4G Midnight Black 4GB RAM 128GB,Honor,4.0,128.0,4G,,,0.0,NO_MATCH,0
+oppo-a6x-64,OPPO A6X Dual SIM Ice Blue 4GB RAM 64GB 4G- Middle East Version,Oppo,4.0,64.0,4G,PHN-030,OPPO A6X,1.0,AUTO_MATCH,1
+motorola-g56-256,"Motorola G56 Smartphone, Dual SIM, 5G, 256GB, 12GB RAM",Motorola,12.0,256.0,5G,PHN-045,Motorola G56,1.0,AUTO_MATCH,1
+oppo-reno-16f-256,OPPO Reno 16F AI Phone Dual SIM 5G Pop White 8GB RAM 256GB,Oppo,8.0,256.0,5G,,,0.0,NO_MATCH,0
+realme-15-256,Realme 15 5G - 12GB RAM - 256GB - Suit Titanium,Realme,12.0,256.0,5G,,,0.0,NO_MATCH,0
+oppo-a6-128,"Oppo A6 Dual Sim, 128Gb,4Gb Ram,4G (Sapphire Blue)",Oppo,4.0,128.0,4G,,,0.0,NO_MATCH,0
+realme-15-pro-256,Realme 15 Pro 5G - 12GB RAM - 256GB - Flowing Silver,Realme,12.0,256.0,5G,,,0.0,NO_MATCH,0
+honor-x7e-256,"Honor X7E Smart Mobile Phone, 256GB, 6GB RAM, 4G Network - Orange",Honor,6.0,256.0,4G,,,0.0,NO_MATCH,0
+apple-iphone-16-128-2,"iPhone 16 - 128GB, 5G - Teal",Apple,,,5G,,,0.0,NO_MATCH,0
+honor-x7e-128,Honor X7E - 6GB RAM - 128GB - Black,Honor,6.0,128.0,,PHN-012,Honor X7E,1.0,REVIEW,1
+tecno-spark-go-3-128,TECNO Spark Go 3 Dual SIM Ink Black 4GB Ram 128GB 4G -Middle east version,Tecno,4.0,128.0,4G,,,0.0,NO_MATCH,0
+samsung-galaxy-a27-256,Galaxy A27 Dual SIM 5G 8GB - 256GB - Black,Samsung,8.0,256.0,5G,,,0.9,AMBIGUOUS,2
+realme-16-pro-256,"Realme 16 Pro Smart Mobile Phone, Dual SIM, 256GB, 12GB RAM, 5G Network",Realme,12.0,256.0,5G,,,0.0,NO_MATCH,0
+vivo-y11d-128,vivo Y11d Dual SIM Sunrise Gold 4GB RAM 128GB 4G - Middle East Version,Vivo,4.0,128.0,4G,,,0.0,NO_MATCH,0
+samsung-galaxy-a57-512,Samsung Galaxy A57 5G - 12GB RAM - 512GB - Dark Blue,Samsung,12.0,512.0,5G,,,0.0,NO_MATCH,0
+honor-600-lite-256,"Honor Smart Mobile 600 Lite, 256GB, 8GB Ram, 5G - Velvet Black",Honor,8.0,256.0,5G,,,0.0,NO_MATCH,0
+samsung-galaxy-s26-256,"Samsung Galaxy S26 Dual SIM Black 12GB RAM 256GB 5G, Middle East Version",Samsung,12.0,256.0,5G,PHN-010,Samsung Galaxy S26,1.0,AUTO_MATCH,1
+honor-x8d-256,Honor X8d Dual SIM 4G Velvet Black 8GB RAM 256GB - Middle East Version,Honor,8.0,256.0,4G,,,0.0,NO_MATCH,0
+oppo-a6-256-2,"Oppo A6 Smart Phone A6, Ram 8GB, Rom 256 GB, 4G - Sapphire Blue",Oppo,8.0,256.0,4G,,,0.0,NO_MATCH,0
+xiaomi-redmi-note-15-128,Xiaomi Redmi Note 15 Dual SIM Black 6GB RAM 128GB 4G,Xiaomi,6.0,128.0,4G,PHN-050,Xiaomi Redmi Note 15,1.0,AUTO_MATCH,1
+honor-x7d-256,Honor X7d Dual SIM 8GB RAM 256GB 4G Velvet Black - Middle East Version,Honor,8.0,256.0,4G,,,0.0,NO_MATCH,0
+apple-iphone-15-128-2,"iPhone 15 - 128GB, 5G - Blue",Apple,,,5G,PHN-009,Apple iPhone 15,1.0,REVIEW,1
+vivo-y05-64,"Vivo Y05 Smart Mobile Phone, Dual SIM, 64GB, 4GB RAM, 4G Network - Black",Vivo,4.0,64.0,4G,,,0.0,NO_MATCH,0
+xiaomi-redmi-note-15-pro-256,Xiaomi Redmi Note 15 Pro 5G - 12GB RAM - 256GB - Black,Xiaomi,12.0,256.0,5G,,,0.0,NO_MATCH,0
+xiaomi-redmi-note-15-512,Xiaomi Redmi Note 15 5G - 12GB RAM - 512GB - Black,Xiaomi,12.0,512.0,5G,,,0.0,NO_MATCH,0
+vivo-y31d-128,Vivo Y31D Dual SIM Gold 6GB RAM 128GB 4G - Middle East Version,Vivo,6.0,128.0,4G,PHN-034,vivo Y31D,1.0,AUTO_MATCH,1
+vivo-v70-256,vivo V70 Dual SIM Dune Gray 12GB RAM 256GB 5G- Middle East Version,Vivo,12.0,256.0,5G,,,0.0,NO_MATCH,0
+vivo-y31d-256,Vivo Y31D Dual SIM Gold 8GB RAM 256GB 4G - Middle East Version,Vivo,8.0,256.0,4G,,,0.0,NO_MATCH,0
+xiaomi-redmi-note-15-256,Xiaomi Redmi Note 15 5G - 8GB RAM - 256GB - Glacier Blue,Xiaomi,8.0,256.0,5G,,,0.0,NO_MATCH,0
+xiaomi-redmi-note-15-256-2,Xiaomi Redmi Note 15 Dual SIM Black 8GB RAM 256GB 4G,Xiaomi,8.0,256.0,4G,,,0.0,NO_MATCH,0
+xiaomi-redmi-15c-128,"Xiaomi Redmi 15C Smartphone, 6GB RAM, 128GB, 4G Network - Green",Xiaomi,6.0,128.0,4G,,,0.0,NO_MATCH,0
+realme-c85-256,realme C85 Dual SIM 4G Swan Black 8GB RAM 256GB,Realme,8.0,256.0,4G,,,0.0,NO_MATCH,0
+xiaomi-poco-c85-256,"Poco C85 Dual Sim – 256GB, 8GB Ram, 4G - BLACK",Xiaomi,8.0,256.0,4G,,,0.0,NO_MATCH,0
+apple-iphone-17-pro-max-256,iPhone 17 Pro Max 256GB Cosmic Orange,Apple,,,,,,0.0,NO_MATCH,0
+apple-iphone-17-pro-256,iPhone 17 Pro 256GB Cosmic Orange,Apple,,,,,,0.0,NO_MATCH,0
+apple-iphone-17-256,iPhone 17 256GB Sage,Apple,,,,,,0.0,NO_MATCH,0
+samsung-galaxy-a07-256,"Samsung Galaxy A07 Smartphone, 256 GB, 8 GB RAM, 4G LTE - Black",Samsung,8.0,256.0,4G,PHN-033,Samsung Galaxy A07,1.0,AUTO_MATCH,1
+oppo-a6-pro-256,"oppo A6 Pro 5G Dual SIM , 8GB RAM, 256GB - Stellar Blue..",Oppo,8.0,256.0,5G,,,0.0,NO_MATCH,0
+samsung-galaxy-s25-ultra-256,"Galaxy S25 Ultra ,5G, 12GB, 256GB , single SIM, Titanuim Silver Blue",Samsung,12.0,256.0,5G,,,0.0,NO_MATCH,0
+oppo-reno-15-256,OPPO Reno 15 Dual Sim Aurora White 12GB RAM 256GB 5G- Middle East Version,Oppo,12.0,256.0,5G,,,0.0,NO_MATCH,0
+tecno-camon-40-pro-256,TECNO Camon 40 Pro Dual SIM Emerald Lake Green 12GB RAM 256GB 5G,Tecno,12.0,256.0,5G,,,0.0,NO_MATCH,0
+samsung-galaxy-a17-128,Galaxy A17 Dual SIM 4G 128GB/4GB - Black,Samsung,4.0,128.0,4G,,,0.0,NO_MATCH,0
+realme-c85-pro-256,"Realme C85 Pro Smartphone, 256GB, 8GB Ram, 4G",Realme,8.0,256.0,4G,,,0.0,NO_MATCH,0
+realme-note-70-128,"Realme Note 70, 128GB, 4GB RAM, 4G LTE - Obsidian Black",Realme,4.0,128.0,4G,,,0.0,NO_MATCH,0
+xiaomi-redmi-15c-256,Redmi 15c Dual SIM 4G 256GB/8GB - Mint Green,Xiaomi,8.0,256.0,4G,,,0.0,NO_MATCH,0
+samsung-galaxy-s25-ultra-512,"Galaxy S25 Ultra 6.9"" 12GB RAM/512GB ROM Android 15 5G",Samsung,12.0,512.0,5G,,,0.0,NO_MATCH,0
+samsung-galaxy-a36-256,"Samsung Galaxy A36 Dual SIM Mobile Phone, 256GB, 8GB RAM, 5G - Black",Samsung,8.0,256.0,5G,,,0.0,NO_MATCH,0
+samsung-galaxy-a26-256,"Samsung Galaxy A26, 256GB, 8GB RAM, 5G - Pink",Samsung,8.0,256.0,5G,,,0.0,NO_MATCH,0
+samsung-galaxy-a26-128,"Samsung Galaxy A26 Smartphone, Dual SIM, 5G, 128GB, 6GB RAM",Samsung,6.0,128.0,5G,PHN-047,Samsung Galaxy A26,1.0,AUTO_MATCH,1
+motorola-g85-256,"Motorola G85 Smartphone, Dual SIM, 5G, 256GB, 12GB RAM -URBAN GREY",Motorola,12.0,256.0,5G,,,0.0,NO_MATCH,0
+samsung-galaxy-a16-128,"Samsung Galaxy A16 Dual SIM, 128GB, 4GB RAM, 4G LTE - Grey",Samsung,4.0,128.0,4G,,,0.9,AMBIGUOUS,2
+itel-a200-plus-128,"Itel A200 Plus Smart Mobile Phone, 128GB, 3GB RAM, 4G Network - Blue",Itel,3.0,128.0,4G,,,0.0,NO_MATCH,0
+tecno-spark-40-pro-256,"Smart Tecno Spark 40 Pro Mobile Phone, 8Gb Ram, 256Gb - Blue",Tecno,8.0,256.0,,,,0.0,NO_MATCH,0
+realme-c100i-128,"Realme C100i Smartphone, 4G, Dual SIM, 128GB, 4GB - Gray",Realme,4.0,128.0,4G,,,0.0,NO_MATCH,0
+honor-choice-t10-64,"Honor Choice T10 Smartphone, 4G, Dual SIM, 64 GB, 4 GB - Silver",Honor,4.0,64.0,4G,,,0.0,NO_MATCH,0
+honor-play-light-128,"HONOR Play 20A Smartphone,Dual SIM, 128GB, 4GB RAM, 4G LTE - Light Blue",Honor,4.0,128.0,4G,,,0.0,NO_MATCH,0
+vivo-y05e-64,Vivo Y05e Dual SIM 64GB 4GB RAM 4G LTE - Teal,Vivo,4.0,64.0,4G,,,0.0,NO_MATCH,0
+honor-600-lite-128,"Honor 600 Lite Smartphone, 8GB RAM, 128GB Storage, Dual SIM, 5G - Gold",Honor,8.0,128.0,5G,PHN-028,Honor 600 Lite,1.0,AUTO_MATCH,1
+samsung-galaxy-s26-fe-256-2,"Samsung Galaxy S26 Fe Smart Phone, 256Gb, 8Gb Ram, 5G - Graphite",Samsung,8.0,256.0,5G,,,0.0,NO_MATCH,0
+xiaomi-17t-256,"Xiaomi 17T , 256 GB , 12 GB , 5G , Dual-SIM - Black",Xiaomi,12.0,256.0,5G,,,0.0,NO_MATCH,0
+honor-x7e-plus-256,Honor X7e Plus 5G - 8GB RAM - 256GB - Velvet Black,Honor,8.0,256.0,5G,,,0.0,NO_MATCH,0
+honor-x7e-plus-128,Honor X7e Plus 5G - 6GB RAM - 128GB - Desert Gold,Honor,6.0,128.0,5G,,,0.0,NO_MATCH,0
+xiaomi-redmi-a7-64,Redmi A7 Dual SIM 4G 3GB - 64GB - Black,Xiaomi,3.0,64.0,4G,,,0.0,NO_MATCH,0
+oppo-reno-16-256,OPPO Reno 16 12GB RAM + 256GB Storage Smartphone Pop White 5G,Oppo,12.0,256.0,5G,,,0.0,NO_MATCH,0
+realme-16-256,"Realme 16 Smart Mobile, Dual SIM, 256GB, 8GB RAM, 5G Network - White",Realme,8.0,256.0,5G,,,0.0,NO_MATCH,0
+samsung-galaxy-a37-128,"Samsung Galaxy A37 Dual SIM 5G Smartphone, 128GB, 8GB RAM - White",Samsung,8.0,128.0,5G,,,0.0,NO_MATCH,0
+tecno-spark-40-pro-128,TECNO Spark 40 Pro 8GB+128GB Lake Blue,Tecno,8.0,128.0,,,,0.0,NO_MATCH,0
+tecno-spark-go-3-64,TECNO Spark Go 3 Dual SIM Ink Black 4GB Ram 64GB 4G -Middle east version,Tecno,4.0,64.0,4G,,,0.0,NO_MATCH,0
+apple-iphone-17-256-2,"Apple iPhone 17 smartphone, 256GB, 5G - Green",Apple,,,5G,PHN-009,Apple iPhone 15,0.889,REVIEW,1
+xiaomi-redmi-a7-pro-64,Xiaomi Redmi A7 Pro Dual SIM Black 4GB RAM 64GB 4G - Middle East Version,Xiaomi,4.0,64.0,4G,,,0.0,NO_MATCH,0
+samsung-galaxy-a17-256-2,Samsung Galaxy A17 Dual SIM 5G Gray 8GB 256GB,Samsung,8.0,256.0,5G,PHN-014,Samsung Galaxy A17,1.0,AUTO_MATCH,1
+apple-iphone-17-pro-max-256-2,"iPhone 17 Pro Max 6.9"" 256GB ROM iOS 26 5G - Cosmic Orange",Apple,,256.0,5G,,,0.0,NO_MATCH,0
+vivo-v70-fe-256,vivo V70 FE Dual Sim Titanium Silver 12GB RAM 256GB 5G,Vivo,12.0,256.0,5G,,,0.0,NO_MATCH,0
+xiaomi-redmi-note-15-pro-512,Xiaomi Redmi Note 15 Pro 5G - 12GB RAM - 512GB - Black,Xiaomi,12.0,512.0,5G,,,0.0,NO_MATCH,0
+apple-iphone-16-pro-max-256,Apple iPhone 16 Pro Max 256GB Desert Titanium 5G With FaceTime,Apple,,,5G,,,0.0,NO_MATCH,0
+apple-iphone-air-256-256,"Apple iPhone Air, 256 GB - Space Black",Apple,,,,,,0.0,NO_MATCH,0
+xiaomi-redmi-a5-128,"Xiaomi Redmi A5 Smartphone, 4G Network, Dual SIM, 128 GB, 4 GB RAM",Xiaomi,4.0,128.0,4G,,,0.0,NO_MATCH,0
+huawei-nova-15-max-256-2,"Huawei Nova 15 Max Smartphone, 256GB, 8GB RAM, 4G Network - Green",Huawei,8.0,256.0,4G,,,0.0,NO_MATCH,0
+oppo-a6-256,Oppo A6 5G - 8GB RAM - 256GB - Aurora Gold,Oppo,8.0,256.0,5G,,,0.0,NO_MATCH,0
+samsung-galaxy-s26-fe-512-2,"Samsung Galaxy S26 FE Smartphone, 512GB, 8GB RAM, 5G Network",Samsung,8.0,512.0,5G,,,0.0,NO_MATCH,0
+xiaomi-17t-pro-512,"Xiaomi 17T Pro Smartphone, 512GB, 12GB RAM, 5G Network - Black",Xiaomi,12.0,512.0,5G,,,0.0,NO_MATCH,0
+infinix-gt-50-pro-256,"Infinix Smart Mobile Phone, 256GB, 12GB RAM, 5G Network, GT 50 Pro - Red",Infinix,12.0,256.0,5G,,,0.0,NO_MATCH,0
+samsung-galaxy-a08-64,Samsung Galaxy A08 - 4GB RAM - 64GB - Dark Blue,Samsung,4.0,64.0,,,,0.0,NO_MATCH,0
+apple-iphone-18-pro-2048,iPhone 18 Pro 2TB Black,Apple,,,,,,0.0,NO_MATCH,0
+apple-iphone-17e-256-2,iPhone 17e 256GB Soft Pink,Apple,,,,,,0.0,NO_MATCH,0
+apple-iphone-17-pro-512,iPhone 17 Pro 512GB Silver,Apple,,,,,,0.0,NO_MATCH,0
+apple-iphone-17-pro-max-512,iPhone 17 Pro Max 512GB Cosmic Orange,Apple,,,,,,0.0,NO_MATCH,0
+apple-iphone-16-128,iPhone 16 128GB Pink,Apple,,,,PHN-009,Apple iPhone 15,0.889,REVIEW,1
+apple-iphone-16,iphone 16 256 black,Apple,,,,PHN-009,Apple iPhone 15,0.818,REVIEW,1
+apple-iphone-15-128,iPhone 15 128GB Black,Apple,,,,PHN-009,Apple iPhone 15,1.0,REVIEW,1
+infinix-20-64,Infinix Smart 20 - 4GB RAM - 64GB - Shadow Black,Infinix,4.0,64.0,,,,0.0,NO_MATCH,0
+infinix-20-128,Infinix Smart 20 - 4GB RAM - 128GB - Shadow Black,Infinix,4.0,128.0,,,,0.0,NO_MATCH,0
+infinix-hot-70-128,Infinix Hot 70 - 4GB RAM - 128GB - Night Pulse,Infinix,4.0,128.0,,,,0.0,NO_MATCH,0
+tecno-spark-50-128,TECNO Spark 50 6GB+128GB Ink Black,Tecno,6.0,128.0,,,,0.0,NO_MATCH,0
+huawei-nova-y74-256,Huawei Nova Y74 - 8GB RAM - 256GB - Black,Huawei,8.0,256.0,,,,0.0,NO_MATCH,0
+vivo-y21-128,Vivo Y21 5G - 4GB RAM - 128GB - Voyage Black,Vivo,4.0,128.0,5G,,,0.0,NO_MATCH,0
+realme-c85-256-2,Realme C85 - 8GB RAM - 256GB - Swan Black,Realme,8.0,256.0,,,,0.0,NO_MATCH,0
+infinix-hot-70-256,Infinix Hot 70 - 8GB RAM - 256GB - Silver Dancer,Infinix,8.0,256.0,,,,0.0,NO_MATCH,0
+honor-x8d-256-2,Honor X8d - 8GB RAM - 256GB - Velvet Black,Honor,8.0,256.0,,,,0.0,NO_MATCH,0
+huawei-nova-15-max-256,Huawei Nova 15 Max - 8GB RAM - 256GB - Black,Huawei,8.0,256.0,,,,0.0,NO_MATCH,0
+vivo-v70-fe-256-2,Vivo V70 FE - 8GB RAM - 256GB - Silver,Vivo,8.0,256.0,,,,0.0,NO_MATCH,0
+infinix-gt30-pro-512,Infinix GT30 Pro 5G - 12GB RAM - 512GB - Dark Flare,Infinix,12.0,512.0,5G,,,0.0,NO_MATCH,0
+infinix-note-60-pro-256,Infinix Note 60 Pro - 12GB RAM - 256GB - Deep Ocean Blue,Infinix,12.0,256.0,,,,0.0,NO_MATCH,0
+oppo-reno16f-256,OPPO Reno16F 5G - 8GB RAM - 256GB - Pop White,Oppo,8.0,256.0,5G,,,0.0,NO_MATCH,0
+samsung-galaxy-s26-fe-256,"Galaxy S26 FE ,8GB 256GB Mobile Phone - PISTACHIO",Samsung,8.0,256.0,,,,0.0,NO_MATCH,0
+samsung-galaxy-s26-fe-512,"Galaxy S26 FE ,8GB 512GB Mobile Phone - GRAPHITE",Samsung,8.0,512.0,,,,0.0,NO_MATCH,0
+samsung-galaxy-s26-ultra-256,Galaxy S26 Ultra - 12GB RAM - 256GB - Black,Samsung,12.0,256.0,,PHN-001,Samsung Galaxy S26 Ultra,1.0,REVIEW,1
+samsung-galaxy-s25-ultra-1024,Samsung Galaxy S25 Ultra - 12GB RAM - 1TB - Titanium Silver Blue,Samsung,12.0,,,,,0.0,NO_MATCH,0
+samsung-galaxy-a17-128-2,"Galaxy A17 Dual SIM, 128GB, 6GB RAM, 5G LTE - Black",Samsung,6.0,128.0,5G,PHN-042,Samsung Galaxy A17,1.0,AUTO_MATCH,1
+apple-iphone-17e-256,"iPhone 17e , 256 GB , 8 GB , 5G , Dual-SIM - Soft Pink",Apple,8.0,256.0,5G,,,0.0,NO_MATCH,0
+apple-iphone-17-pro-256-2,Apple iPhone 17 Pro 256GB (Nano SIM + eSIM) Silver 5G With FaceTime,Apple,,,5G,,,0.0,NO_MATCH,0
+apple-iphone-17-pro-max-512-2,Apple iPhone 17 Pro Max 512GB (Nano SIM + eSIM) Deep Blue 5G With FaceTime,Apple,,,5G,,,0.0,NO_MATCH,0
+apple-iphone-18-pro-256,Iphone 18 Pro - 256GB - 5G Mobile Phone - Burgundy,Apple,,,5G,,,0.0,NO_MATCH,0
+apple-iphone-17-pro-512-2,Apple iPhone 17 Pro 512 GB (eSIM only) Deep Blue 5G With FaceTime,Apple,,,5G,,,0.0,NO_MATCH,0
+apple-iphone-16-plus-256,"iPhone 16 Plus , 256 GB , 8 GB , 5G , Single SIM - Ultramarine",Apple,8.0,256.0,5G,,,0.0,NO_MATCH,0
+apple-iphone-18-pro-max-256,iPhone 18 Pro Max 256GB (Nano SIM + eSIM) 5G With FaceTime - Burgundy,Apple,,,5G,,,0.0,NO_MATCH,0
+apple-iphone-18-pro-max-512,iPhone 18 Pro Max 512 GB (Nano SIM + eSIM) 5G With FaceTime - Burgundy,Apple,,,5G,,,0.0,NO_MATCH,0
+apple-iphone-18-pro-1024,Iphone 18 Pro - 1TB - 5G Mobile Phone - Burgundy,Apple,,,5G,,,0.0,NO_MATCH,0
+apple-iphone-16-plus-128,"iPhone 16 Plus , 128 GB , 8 GB , 5G , Single SIM - Pink",Apple,8.0,128.0,5G,,,0.0,NO_MATCH,0
+apple-iphone-18-pro-512,Iphone 18 Pro - 512GB - 5G Mobile Phone - Burgundy,Apple,,,5G,,,0.0,NO_MATCH,0
+apple-iphone-13-128,Apple iPhone 13 128GB Blue 5G With Facetime,Apple,,,5G,,,0.0,NO_MATCH,0
+apple-iphone-15-pro-max-256,iPhone 15 Pro Max Single SIM 5G 256GB With Facetime,Apple,,,5G,,,0.0,NO_MATCH,0
+samsung-galaxy-s26-ultra-256-2,Galaxy S26 Ultra Dual SIM White 12GB RAM 256GB 5G,Samsung,12.0,256.0,5G,PHN-001,Samsung Galaxy S26 Ultra,1.0,AUTO_MATCH,1
+samsung-galaxy-s25-fe-512,"Galaxy S25 FE 6.7"" 8GB RAM/512GB ROM Android 16 5G - Navy",Samsung,8.0,512.0,5G,,,0.0,NO_MATCH,0
+samsung-galaxy-a07s-64,Galaxy A07s - Dual SIM 4GB/64GB - 4G Mobile Phone - Black,Samsung,4.0,64.0,4G,,,0.0,NO_MATCH,0
+xiaomi-redmi-note-14-pro-256,Xiaomi Redmi Note 14 Pro+ 5G Dual SIM Lavender Purple 12GB RAM 256GB,Xiaomi,12.0,256.0,5G,,,0.0,NO_MATCH,0
+xiaomi-poco-x8-pro-512,"Poco x8 pro Dual SIM, 512GB, 12GB RAM, 5G - BLACK",Xiaomi,12.0,512.0,5G,,,0.0,NO_MATCH,0
+realme-c100i-64,realme C100i 4G Dual SIM Dawn Purple 4GB RAM 64GB - Middle East Version,Realme,4.0,64.0,4G,,,0.0,NO_MATCH,0
+honor-600-pro-512,Honor 600 Pro 5G Dual SIM 12GB RAM 512GB Golden White,Honor,12.0,512.0,5G,,,0.0,NO_MATCH,0
+infinix-10-128,"Infinix Smart 10 Dual SIM 4+4GB RAM 128GB Iris Blue, Middle East Version",Infinix,4.0,128.0,,,,0.0,NO_MATCH,0
+samsung-6-7inch-256,"Galaxy A07 Dual Sim 8GB RAM, 256GB Storage Android Smartphone",Samsung,8.0,256.0,,,,0.0,NO_MATCH,0
+infinix-20-64-4gb-ram,"Infinix Smart 20 Mobile Phone, 4G Network, Dual Sim, 64Gb, 4Gb Ram",Infinix,4.0,64.0,4G,,,0.0,NO_MATCH,0
+samsung-galaxy-a56-256-8gb-ram,"Samsung Galaxy A56 Smartphone, Dual SIM, 5G, 256GB, 8GB RAM",Samsung,8.0,256.0,5G,,,0.8,AMBIGUOUS,2
+samsung-galaxy-a56-256-12gb-ram,Samsung Galaxy A56 5G Dual SIM Awesome LightGray 12GB RAM 256GB,Samsung,12.0,256.0,5G,,,0.0,NO_MATCH,0
+samsung-galaxy-a07-128-4gb-ram,Samsung Galaxy A07 Dual SIM Light Violet 4GB 128GB 4G,Samsung,4.0,128.0,4G,,,0.0,NO_MATCH,0
+samsung-galaxy-a07-128-6gb-ram,Galaxy A07 Dual SIM 4G 128GB/6GB Mobile Pone- Black,Samsung,6.0,128.0,4G,,,0.0,NO_MATCH,0
+honor-600-256-8gb-ram,Honor 600 5G Dual SIM 8GB RAM 256GB Orange - Middle East Version,Honor,8.0,256.0,5G,,,0.0,NO_MATCH,0
+honor-600-256-12gb-ram,Honor 600 5G Dual SIM 12GB RAM 256GB Orange - Middle East Version,Honor,12.0,256.0,5G,,,0.0,NO_MATCH,0
+honor-x9d-256-8gb-ram,Honor X9d 5G Dual SIM 8GB RAM 256GB Midnight Black - Middle East Version,Honor,8.0,256.0,5G,,,0.0,NO_MATCH,0
+honor-x9d-256-12gb-ram,"Honor X9d, 12GB RAM, 256GB, 5G - Sunrise Gold",Honor,12.0,256.0,5G,,,0.0,NO_MATCH,0
+xiaomi-redmi-17-256-4gb-ram,Redmi 17 Dual SIM 4G 256GB/4GB - Black,Xiaomi,4.0,256.0,4G,,,0.0,NO_MATCH,0
+xiaomi-redmi-17-256-6gb-ram,Xiaomi Redmi 17 4G - 6GB RAM - 256GB - Black,Xiaomi,6.0,256.0,4G,PHN-023,Xiaomi Redmi 17,1.0,AUTO_MATCH,1
+infinix-hot-70-128-6gb-ram,"Infinix Hot 70 Dual SIM (128GB,6GB RAM, 4G, Blue, Local Warranty)",Infinix,6.0,128.0,4G,,,0.0,NO_MATCH,0
+samsung-galaxy-a57-256-8gb-ram,Samsung Galaxy A57 5G - 8GB RAM - 256GB - Dark Blue,Samsung,8.0,256.0,5G,,,0.0,NO_MATCH,0
+samsung-galaxy-a57-256-12gb-ram,Samsung Galaxy A57 5G - 12GB RAM - 256GB - Dark Blue,Samsung,12.0,256.0,5G,PHN-002,Samsung Galaxy A57,1.0,AUTO_MATCH,1
+samsung-galaxy-a37-256-8gb-ram,Samsung Galaxy A37 5G - 8GB Ram 256GB - Dark Green,Samsung,8.0,256.0,5G,PHN-007,Samsung Galaxy A37,1.0,AUTO_MATCH,1
+samsung-galaxy-a37-256-12gb-ram,Samsung Galaxy A37 5G - 12GB Ram 256GB - Dark Green,Samsung,12.0,256.0,5G,PHN-008,Samsung Galaxy A37,1.0,AUTO_MATCH,1
+infinix-hot-60-128-6gb-ram,Infinix Hot 60 Dual SIM 5G 128GB/6GB Mobile Phone- Tundra Green,Infinix,6.0,128.0,5G,,,0.0,NO_MATCH,0
+oppo-reno-15f-256-8gb-ram,OPPO Reno 15F Dual Sim Twilight blue 8GB RAM 256GB 5G- Middle East Version,Oppo,8.0,256.0,5G,,,0.0,NO_MATCH,0
+oppo-reno-15f-256-12gb-ram,"Oppo Reno 15F Dual SIM Mobile Phone, 256GB, 12GB Ram, 5G Network - Blue",Oppo,12.0,256.0,5G,,,0.0,NO_MATCH,0
+vivo-y11d-128-6gb-ram,Vivo Y11D - 6GB RAM - 128GB - Black,Vivo,6.0,128.0,,,,0.0,NO_MATCH,0
+samsung-galaxy-a27-128-8gb-ram,"Samsung Galaxy A27 Smartphone, 128 Gb, 8Gb Ram, 5G - Black",Samsung,8.0,128.0,5G,,,0.0,NO_MATCH,0
+infinix-note-60-256-8gb-ram,"Infinix Smart Mobile Phone, Dual SIM, 256GB, 8GB RAM, 5G Network",Infinix,8.0,256.0,5G,,,0.0,NO_MATCH,0
+xiaomi-redmi-17-256-4gb-ram-2,Redmi 17 Dual SIM 5G 4GB - 256GB - Black,Xiaomi,4.0,256.0,5G,PHN-032,Xiaomi Redmi 17,1.0,AUTO_MATCH,1
+xiaomi-redmi-17-256-6gb-ram-2,Xiaomi Redmi 17 5G - 6GB RAM - 256GB - Blue,Xiaomi,6.0,256.0,5G,,,1.0,AMBIGUOUS,2
+vivo-y500-256-8gb-ram,Vivo Y500 - 8GB RAM - 256GB - White,Vivo,8.0,256.0,,PHN-027,vivo Y500,1.0,REVIEW,1
+samsung-galaxy-a08-128-6gb-ram,Samsung Galaxy A08 - 6GB RAM - 128GB - Dark Blue,Samsung,6.0,128.0,,PHN-004,Samsung Galaxy A08,1.0,REVIEW,1
+oppo-reno16-256-8gb-ram,OPPO Reno16 F AI Phone Dual SIM 5G Pop White 8GB RAM 256GB,Oppo,8.0,256.0,5G,,,0.0,NO_MATCH,0
+oppo-reno16-256-12gb-ram,OPPO Reno16 5G - 12GB RAM - 256GB - Pop White,Oppo,12.0,256.0,5G,,,0.0,NO_MATCH,0
+samsung-galaxy-a08-128-4gb-ram,Galaxy A08 Dual SIM 4G 4GB - 128GB - Silver,Samsung,4.0,128.0,4G,PHN-011,Samsung Galaxy A08,1.0,AUTO_MATCH,1
+samsung-galaxy-a08-128-6gb-ram-2,Galaxy A08 Dual SIM 4G 6GB - 128GB - Dark Blue,Samsung,6.0,128.0,4G,PHN-004,Samsung Galaxy A08,1.0,AUTO_MATCH,1
+oppo-reno15-256-8gb-ram,"OPPO Reno15 F Dual SIM, 256GB, 8GB RAM, 5G - Aurora Blue",Oppo,8.0,256.0,5G,,,0.0,NO_MATCH,0

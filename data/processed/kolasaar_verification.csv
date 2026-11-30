@@ -1,0 +1,21 @@
+product_id,product_name,brand,store,price,source_url,source_type,url_status,product_match,price_match,store_match,verification_status,source_observed_store
+PHN-031,Samsung Galaxy A08,Samsung,Dream 2000,12990.0,https://kolasaar.com/eg/en/phones/samsung-galaxy-a08-128-6gb-ram/,aggregator_product_page,product_page_requires_offer_check,match,match,match,verified,Dream 2000
+PHN-032,Xiaomi Redmi 17,Xiaomi,Jumia,12999.0,https://kolasaar.com/eg/en/phones/xiaomi-redmi-17-256-4gb-ram-2/,aggregator_product_page,product_page_requires_offer_check,match,match,match,verified,Jumia
+PHN-033,Samsung Galaxy A07,Samsung,Jumia,13099.0,https://kolasaar.com/eg/en/phones/samsung-6-7inch-256/,aggregator_product_page,product_page_requires_offer_check,match,match,match,verified,Jumia
+PHN-034,vivo Y31D,vivo,Noon,13500.0,https://kolasaar.com/eg/en/phones/vivo-y31d-128/,aggregator_product_page,product_page_requires_offer_check,match,match,match,verified,Noon
+PHN-035,Samsung Galaxy A07,Samsung,Raneen,13500.0,https://kolasaar.com/eg/en/phones/samsung-galaxy-a07-256/,aggregator_product_page,product_page_requires_offer_check,pending,pending,pending,pending,Raneen
+PHN-036,Honor X7E,Honor,Raneen,13579.0,https://kolasaar.com/eg/en/phones/honor-x7e-256/,aggregator_product_page,product_page_requires_offer_check,pending,pending,pending,pending,Raneen
+PHN-037,vivo Y21,vivo,Noon,13740.0,https://kolasaar.com/eg/en/phones/vivo-y21-128/,aggregator_product_page,product_page_requires_offer_check,pending,pending,pending,pending,Noon
+PHN-038,Infinix Hot 70,Infinix,Noon,13913.0,https://kolasaar.com/eg/en/phones/infinix-hot-70-256/,aggregator_product_page,product_page_requires_offer_check,pending,pending,pending,pending,Noon
+PHN-039,Xiaomi Redmi 17,Xiaomi,Jumia,13999.0,https://kolasaar.com/eg/en/phones/xiaomi-redmi-17-256-6gb-ram-2/,aggregator_product_page,product_page_requires_offer_check,match,match,mismatch,mismatch,2B
+PHN-040,Honor X7d,Honor,Noon,14225.0,https://kolasaar.com/eg/en/phones/honor-x7d-256/,aggregator_product_page,product_page_requires_offer_check,pending,pending,pending,pending,Noon
+PHN-041,realme C85,realme,Amazon.eg,14300.0,https://kolasaar.com/eg/en/phones/realme-c85-256-2/,aggregator_product_page,product_page_requires_offer_check,pending,pending,pending,pending,Amazon.eg
+PHN-042,Samsung Galaxy A17,Samsung,Jumia,14320.0,https://kolasaar.com/eg/en/phones/samsung-galaxy-a17-128-2/,aggregator_product_page,product_page_requires_offer_check,pending,pending,pending,pending,Jumia
+PHN-043,realme C85,realme,Noon,14399.0,https://kolasaar.com/eg/en/phones/realme-c85-256/,aggregator_product_page,product_page_requires_offer_check,pending,pending,pending,pending,Noon
+PHN-044,Honor X7E Plus,Honor,Raneen,14795.0,https://kolasaar.com/eg/en/phones/honor-x7e-plus-128/,aggregator_product_page,product_page_requires_offer_check,match,match,match,verified,Raneen
+PHN-045,Motorola G56,Motorola,Raneen,14999.0,https://kolasaar.com/eg/en/phones/motorola-g56-256/,aggregator_product_page,product_page_requires_offer_check,pending,pending,pending,pending,Raneen
+PHN-046,Motorola G85,Motorola,Noon,15699.0,https://kolasaar.com/eg/en/phones/motorola-g85-256/,aggregator_product_page,product_page_requires_offer_check,pending,pending,pending,pending,Noon
+PHN-047,Samsung Galaxy A26,Samsung,Raneen,16150.0,https://kolasaar.com/eg/en/phones/samsung-galaxy-a26-128/,aggregator_product_page,product_page_requires_offer_check,pending,pending,pending,pending,Raneen
+PHN-048,Samsung Galaxy A17,Samsung,Amazon.eg,16499.0,https://kolasaar.com/eg/en/phones/samsung-galaxy-a17-256-3/,aggregator_product_page,product_page_requires_offer_check,pending,pending,pending,pending,Amazon.eg
+PHN-049,OPPO A6,OPPO,Raneen,16499.0,https://kolasaar.com/eg/en/phones/oppo-a6-256-2/,aggregator_product_page,product_page_requires_offer_check,match,match,match,verified,Raneen
+PHN-050,Xiaomi Redmi Note 15,Xiaomi,Raneen,16499.0,https://kolasaar.com/eg/en/phones/xiaomi-redmi-note-15-128/,aggregator_product_page,product_page_requires_offer_check,pending,pending,pending,pending,Raneen
