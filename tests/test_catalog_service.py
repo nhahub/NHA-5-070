@@ -1,3 +1,4 @@
+
 import pandas as pd
 
 from souqsmart.data.catalog_service import load_recommendation_data
@@ -10,7 +11,6 @@ def test_catalog_service_loads_expected_data():
     assert isinstance(df, pd.DataFrame)
     assert not df.empty
 
-    # Required columns
     required_columns = {
         "original_product_id",
         "canonical_product_id",
@@ -21,36 +21,50 @@ def test_catalog_service_loads_expected_data():
     }
 
     assert required_columns.issubset(df.columns)
-
-    # Both catalog and Waffari sources must be integrated
     assert "catalog" in df["source"].values
     assert "Waffari" in df["source"].values
-
-    # Every offer must have a canonical product ID
     assert df["canonical_product_id"].notna().all()
 
 
-def test_waffari_offers_remain_noncommercial_until_merchant_verification():
+def test_waffari_candidates_require_independent_merchant_verification():
     df = load_recommendation_data()
-
     waffari = df[df["source"] == "Waffari"].copy()
 
-    assert len(waffari) == 14
+    assert len(waffari) == 15
     assert waffari["match_status"].eq("MATCH_CANDIDATE").all()
-    # A failed or incomplete independent merchant check may move a candidate
-    # from unverified to pending, but it must never become commercially verified.
-    assert waffari["final_verification_status"].isin({"unverified", "pending"}).all()
-    assert not waffari["final_verification_status"].eq("verified").any()
+
+    verified = waffari[
+        waffari["final_verification_status"].eq("verified")
+    ]
+
+    # Only independently verified merchant offers can be promoted.
+    assert len(verified) == 1
+
+    row = verified.iloc[0]
+    assert row["verification_source_type"] == "merchant_offer_page"
+    assert row["verification_url_status"] == "merchant_offer_verified"
+    assert row["verification_scope"] == "merchant_offer"
+    assert str(row["merchant_final_url"]).startswith("https://")
+    assert str(row["merchant_evidence_name"]).strip() != ""
 
 
-def test_waffari_offers_are_not_commercially_eligible():
+def test_waffari_commercial_eligibility_requires_merchant_verification():
     df = load_recommendation_data()
-
     waffari = df[df["source"] == "Waffari"].copy()
 
     evaluated = evaluate_offer_quality(waffari)
+    eligible = evaluated[evaluated["eligible"]]
 
-    assert not evaluated["eligible"].any()
+    assert len(eligible) == 1
+
+    row = eligible.iloc[0]
+    assert row["source_product_id"] == "kimostore-9188371235072"
+    assert row["final_verification_status"] == "verified"
+    assert row["verification_source_type"] == "merchant_offer_page"
+    assert row["verification_url_status"] == "merchant_offer_verified"
+
+    # Every other Waffari candidate must remain commercially ineligible.
+    assert (~evaluated["eligible"]).sum() == 14
 
 
 def test_catalog_and_waffari_sources_are_separated():
@@ -60,10 +74,11 @@ def test_catalog_and_waffari_sources_are_separated():
     waffari = df[df["source"] == "Waffari"]
 
     assert len(catalog) == 50
-    assert len(waffari) == 14
+    assert len(waffari) == 15
 
     assert catalog["source"].eq("catalog").all()
     assert waffari["source"].eq("Waffari").all()
+
 
 def test_aggregator_page_matches_are_not_merchant_verified():
     df = load_recommendation_data()
@@ -90,9 +105,11 @@ def test_merchant_verification_requires_explicit_merchant_provenance():
     assert _resolve_final_verification_status(
         "verified", "merchant_offer_page", "merchant_offer_verified"
     ) == "verified"
+
     assert _resolve_final_verification_status(
         "verified", "aggregator_product_page", "product_page_requires_offer_check"
     ) == "aggregator_matched"
+
     assert _resolve_final_verification_status(
         "verified", "unknown_source", "requires_manual_review"
     ) == "pending_source_verification"
