@@ -34,3 +34,10 @@ Preserved performance/UI fixes in the integrated package:
 - Streamlit clears stale comparison results when a new product search is returned.
 - Comparison output normalizes missing offer values to None rather than NaN.
 - Retrieval benchmark script and regression tests are included.
+
+2026-12-06 — Free price discovery integration
+- Added a self-hosted adapter for the MIT-licensed Egypt Price Scraper.
+- Search and comparison now attach direct retailer price discoveries separately from verified commercial offers.
+- Disabled Pricena fallback and excluded aggregator-relayed listings.
+- Added 15-minute in-process cache, setup script, environment settings, documentation, and focused unit tests.
+- Retailer discoveries are explicitly unverified and cannot affect budget eligibility or value scoring.

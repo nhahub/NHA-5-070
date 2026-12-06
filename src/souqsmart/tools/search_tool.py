@@ -1,6 +1,7 @@
 
 import json
 import re
+import hashlib
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -9,6 +10,8 @@ import pandas as pd
 
 from souqsmart.data.catalog_service import load_recommendation_data
 from souqsmart.data.offer_quality import evaluate_offer_quality
+from souqsmart.data.free_price_provider import search_free_retail_prices
+from souqsmart.data.discovery_registry import register_discovered_product
 from souqsmart.recommendation.scoring import recommend_products
 from souqsmart.retrieval.retriever import retrieve_products
 from souqsmart.retrieval.reranker import rerank_products
@@ -38,6 +41,38 @@ def _infer_network_from_query(query: str | None) -> str | None:
 
     return next(iter(mentioned)) if len(mentioned) == 1 else None
 
+
+def _infer_brand_from_query(
+    query: str | None,
+    offers: pd.DataFrame,
+) -> str | None:
+    """Return a catalog brand explicitly mentioned in the query.
+
+    Brand names come from the catalog rather than a hard-coded list.
+    Matching is case-insensitive and uses token boundaries to avoid
+    partial-word matches.
+    """
+    if not query or offers.empty or "brand" not in offers.columns:
+        return None
+
+    brands = (
+        offers["brand"]
+        .dropna()
+        .astype(str)
+        .str.strip()
+        .loc[lambda values: values.ne("")]
+        .unique()
+        .tolist()
+    )
+    brands.sort(key=len, reverse=True)
+
+    for brand in brands:
+        pattern = rf"(?<![A-Za-z0-9]){re.escape(brand)}(?![A-Za-z0-9])"
+        if re.search(pattern, query, flags=re.IGNORECASE):
+            return brand
+
+    return None
+
 def _to_records(data: pd.DataFrame) -> list[dict]:
     """Convert a DataFrame into JSON-safe records."""
 
@@ -52,6 +87,155 @@ def _to_records(data: pd.DataFrame) -> list[dict]:
     )
 
 
+
+
+_KNOWN_BRANDS = {
+    "samsung", "xiaomi", "redmi", "poco", "apple", "iphone", "oppo",
+    "vivo", "realme", "honor", "infinix", "tecno", "motorola",
+    "huawei", "nokia", "oneplus", "google", "pixel",
+}
+_MODEL_QUERY_NOISE = {
+    "gb", "tb", "ram", "rom", "storage", "memory", "dual", "sim",
+    "lte", "4g", "5g", "phone", "mobile", "smartphone", "find",
+    "show", "only", "just", "available", "options", "option", "prices", "price",
+    "offers", "offer", "compare", "comparison", "retailer", "retailers",
+    "egypt", "current", "latest", "the", "and", "with", "for", "me",
+}
+
+def _explicit_model_tokens(query: str | None) -> list[str]:
+    """Extract the requested model identity, excluding brand/spec/intent words.
+
+    A named brand plus at least one model token (including a model number) is
+    treated as an exact-product search. This prevents unrelated catalog items
+    from leaking into the response when live retailer discovery has no match.
+    """
+    if not query:
+        return []
+    tokens = re.findall(r"[a-z]+\d*|\d+[a-z]*", query.lower())
+    meaningful = [
+        token for token in tokens
+        if token not in _KNOWN_BRANDS and token not in _MODEL_QUERY_NOISE
+        and not token.endswith("gb") and not token.endswith("tb")
+    ]
+    # Keep numeric model identifiers (e.g. 14) and alphanumeric model codes
+    # (e.g. a17); discard isolated RAM/storage quantities.
+    meaningful = [t for t in meaningful if not (t.isdigit() and int(t) in {4, 5, 8, 12, 16, 32, 64, 128, 256, 512, 1024})]
+    has_brand = any(re.search(rf"(?<![a-z0-9]){re.escape(b)}(?![a-z0-9])", query.lower()) for b in _KNOWN_BRANDS)
+    return meaningful if has_brand and meaningful else []
+
+_MODEL_IDENTITY_STOP_WORDS = {
+    "4g", "5g", "lte", "ram", "rom", "storage", "memory", "gb", "tb",
+    "dual", "sim", "wifi", "wi-fi", "global", "version", "inch", "inches",
+}
+
+
+def _model_identity(text: str | None) -> tuple[str, ...]:
+    """Extract the exact model name, not merely a subset of matching tokens.
+
+    Start at the first known brand and stop at the first technical variant
+    marker. This deliberately distinguishes e.g. Redmi Note 14 from Redmi
+    Note 14 Pro while ignoring RAM/storage/network details.
+    """
+    if not text:
+        return ()
+    lowered = str(text).lower()
+    tokens = re.findall(r"[a-z]+\d*|\d+[a-z]*", lowered)
+    brand_positions = [i for i, token in enumerate(tokens) if token in _KNOWN_BRANDS]
+    if not brand_positions:
+        return ()
+    tokens = tokens[brand_positions[0]:]
+    identity: list[str] = []
+    for token in tokens:
+        if token in _MODEL_IDENTITY_STOP_WORDS:
+            break
+        if token in {"find", "show", "only", "just", "available", "options", "option", "prices", "price", "offers", "offer", "the", "and", "with", "for", "me"}:
+            continue
+        identity.append(token)
+    # Retailer titles often put "Dual SIM" between model and network.
+    while identity and identity[-1] in {"dual", "sim"}:
+        identity.pop()
+    return tuple(identity)
+
+
+def _listing_matches_explicit_model(query: str | None, title: str) -> bool:
+    requested_identity = _model_identity(query)
+    if not requested_identity:
+        return True
+    return _model_identity(title) == requested_identity
+
+def _parse_listing_specs(title: str) -> dict[str, Any]:
+    text = str(title or "")
+    ram = re.search(r"(?i)(\d{1,2})\s*GB\s*RAM|RAM\s*(\d{1,2})\s*GB", text)
+    storage = re.search(r"(?i)(\d{2,4})\s*GB(?!\s*RAM)", text)
+    ram_gb = int(next(group for group in ram.groups() if group)) if ram else None
+    storage_gb = int(storage.group(1)) if storage else None
+    network = "5G" if re.search(r"(?i)\b5\s*G\b", text) else ("4G" if re.search(r"(?i)\b4\s*G\b", text) else None)
+    return {"ram_gb": ram_gb, "storage_gb": storage_gb, "network": network}
+
+def _live_retailer_search(
+    query: str, top_n: int, budget: float | None,
+    min_ram_gb: int | None, min_storage_gb: int | None, network: str | None,
+) -> list[dict[str, Any]]:
+    """Create standalone product results from direct retailer listings.
+
+    These results do not require catalog or vector-store membership.
+    Discovered prices remain unverified and never become eligible offers.
+    """
+    discovery = search_free_retail_prices(query)
+    results: list[dict[str, Any]] = []
+    for listing in discovery.get("listings") or []:
+        title = str(listing.get("title") or "").strip()
+        if not title or not _listing_matches_explicit_model(query, title):
+            continue
+        specs = _parse_listing_specs(title)
+        # Explicit technical constraints are enforced only when the listing
+        # title supplies enough evidence; unknown specs are not treated as a match.
+        if min_ram_gb is not None and (specs["ram_gb"] is None or specs["ram_gb"] < min_ram_gb):
+            continue
+        if min_storage_gb is not None and (specs["storage_gb"] is None or specs["storage_gb"] < min_storage_gb):
+            continue
+        if network is not None and specs["network"] != network.upper():
+            continue
+        url = str(listing.get("url") or "")
+        stable_key = f"{listing.get('store','')}|{url or title}"
+        product_id = "LIVE-" + hashlib.sha256(stable_key.encode("utf-8")).hexdigest()[:16].upper()
+        price = listing.get("price")
+        try:
+            numeric_price = float(price)
+        except (TypeError, ValueError):
+            numeric_price = None
+        row = {
+            "product_id": product_id,
+            "canonical_product_id": None,
+            "name": title,
+            "title": title,
+            "brand": None,
+            "category": None,
+            **specs,
+            "price": None,
+            "currency": listing.get("currency", "EGP"),
+            "price_status": "No verified current price",
+            "constraint_status": "MATCH" if any(v is not None for v in specs.values()) else "UNKNOWN",
+            "search_mode": "live_retailer_discovery",
+            "budget": budget,
+            "budget_status": (
+                "Unverified retailer discovery; indicative price appears within budget"
+                if budget is not None and numeric_price is not None and numeric_price <= budget
+                else "Unverified retailer discovery; budget compliance not confirmed"
+            ),
+            "budget_compliance": "UNVERIFIED_DISCOVERY",
+            "market_price_discovery": [dict(listing)],
+            "market_price_discovery_status": discovery.get("price_status"),
+            "market_price_provider": discovery.get("provider"),
+            "market_price_sources": discovery.get("sources", []),
+            "market_price_cache_hit": discovery.get("cache_hit", False),
+        }
+        register_discovered_product(product_id, row)
+        results.append(row)
+    # Cheapest discovered listing first; this is display ordering, not a
+    # value recommendation or verification claim.
+    results.sort(key=lambda item: float((item.get("market_price_discovery") or [{}])[0].get("price") or float("inf")))
+    return results[:top_n]
 
 
 # --------------------------------------------------
@@ -157,6 +341,7 @@ def _structured_search(
     min_ram_gb: int | None,
     min_storage_gb: int | None,
     network: str | None,
+    query: str | None = None,
 ) -> list[dict]:
     """
     Search products using structured catalog data.
@@ -170,6 +355,8 @@ def _structured_search(
 
     offers = load_recommendation_data()
 
+    brand = _infer_brand_from_query(query, offers)
+
     recommendations = recommend_products(
         offers=offers,
         budget=budget,
@@ -177,6 +364,7 @@ def _structured_search(
         min_ram_gb=min_ram_gb,
         min_storage_gb=min_storage_gb,
         network=network,
+        brand=brand,
     )
 
     return _to_records(recommendations)
@@ -399,6 +587,52 @@ def _semantic_search(
     return results
 
 
+
+def _attach_free_market_price_discovery(
+    results: list[dict],
+    query: str | None,
+) -> list[dict]:
+    """Attach direct-retailer price discoveries without promoting eligibility.
+
+    These offers are deliberately separate from `price` and the verified
+    catalog. They may be shown as indicative shop listings, but never affect
+    budget filtering, value scoring, or the comparison tool's verified price.
+    """
+    if not results or not query:
+        return results
+
+    discovery = search_free_retail_prices(query)
+    listings = discovery.get("listings") or []
+    for product in results:
+        product_name = str(product.get("name") or "")
+        product_tokens = {
+            token for token in re.findall(r"[a-z0-9]+", product_name.lower())
+            if len(token) > 1
+        }
+        matched = []
+        for listing in listings:
+            title_tokens = {
+                token for token in re.findall(r"[a-z0-9]+", str(listing.get("title") or "").lower())
+                if len(token) > 1
+            }
+            if not product_tokens or not title_tokens:
+                continue
+            overlap = product_tokens & title_tokens
+            ratio = len(overlap) / max(1, len(product_tokens))
+            # Require a meaningful product-name overlap; model tokens such as
+            # A17/256GB are retained, reducing cross-variant contamination.
+            if ratio >= 0.55 and len(overlap) >= min(2, len(product_tokens)):
+                matched.append(listing)
+        matched.sort(key=lambda item: float(item.get("price") or float("inf")))
+        product["market_price_discovery"] = matched[:8]
+        product["market_price_discovery_status"] = discovery.get("price_status")
+        product["market_price_provider"] = discovery.get("provider")
+        product["market_price_sources"] = discovery.get("sources", [])
+        product["market_price_cache_hit"] = discovery.get("cache_hit", False)
+        if discovery.get("message"):
+            product["market_price_provider_message"] = discovery["message"]
+    return results
+
 # --------------------------------------------------
 # Unified Product Search
 # --------------------------------------------------
@@ -469,7 +703,23 @@ def search_products(
     if network is None:
         network = _infer_network_from_query(query)
 
-    # 4. Budget-based search.
+    # Primary path: direct retailer discovery. It is independent of the
+    # catalog and vector store. Fall back to legacy catalog/RAG only when the
+    # provider returns no usable direct listings.
+    if query:
+        live_results = _live_retailer_search(
+            query=query, top_n=top_n, budget=budget,
+            min_ram_gb=min_ram_gb, min_storage_gb=min_storage_gb, network=network,
+        )
+        if live_results:
+            return live_results
+        # Exact named-product searches must fail closed. Do not substitute
+        # unrelated catalog/RAG products just because they share RAM/storage
+        # or category attributes with the requested model.
+        if _explicit_model_tokens(query):
+            return []
+
+    # 4. Budget-based catalog fallback.
     if budget is not None:
 
         if budget <= 0:
@@ -484,6 +734,7 @@ def search_products(
             min_ram_gb=min_ram_gb,
             min_storage_gb=min_storage_gb,
             network=network,
+            query=query,
         )
 
         if structured_results:
@@ -494,7 +745,7 @@ def search_products(
                     "Verified against eligible offers"
                 )
 
-            return structured_results
+            return _attach_free_market_price_discovery(structured_results, query)
 
         # Fallback: semantic search.
         # A meaningful query is required to identify relevant products.
@@ -514,12 +765,48 @@ def search_products(
         for product in semantic_results:
             product["search_mode"] = "semantic_fallback"
             product["budget"] = budget
-            product["budget_status"] = (
-                "Cannot verify budget compliance: "
-                "no eligible current price is available"
-            )
 
-        return semantic_results
+            # A semantic fallback is exploratory, never a budget-qualified
+            # recommendation. Explicitly distinguish a known over-budget
+            # current offer from a historical-only reference or no price.
+            current_price = pd.to_numeric(
+                pd.Series([product.get("price")]), errors="coerce"
+            ).iloc[0]
+            if pd.notna(current_price) and float(current_price) > budget:
+                product["budget_status"] = "Current eligible offer exceeds budget"
+                product["budget_compliance"] = "OVER_BUDGET"
+            elif pd.notna(current_price) and float(current_price) <= budget:
+                # This should be rare in fallback mode; preserve the evidence
+                # but do not claim a structured recommendation was produced.
+                product["budget_status"] = (
+                    "Current eligible offer is within budget; "
+                    "returned through semantic fallback"
+                )
+                product["budget_compliance"] = "WITHIN_BUDGET_OFFER_FOUND"
+            else:
+                historical = product.get("historical_price_offers") or []
+                historical_prices = [
+                    pd.to_numeric(pd.Series([offer.get("price")]), errors="coerce").iloc[0]
+                    for offer in historical
+                ]
+                historical_prices = [float(value) for value in historical_prices if pd.notna(value) and float(value) > 0]
+                if historical_prices and min(historical_prices) > budget:
+                    product["budget_status"] = (
+                        "No current eligible offer; historical reference is above budget"
+                    )
+                    product["budget_compliance"] = "HISTORICAL_ABOVE_BUDGET"
+                elif historical_prices:
+                    product["budget_status"] = (
+                        "No current eligible offer; historical reference is not proof of current budget compliance"
+                    )
+                    product["budget_compliance"] = "HISTORICAL_ONLY_UNVERIFIED"
+                else:
+                    product["budget_status"] = (
+                        "Cannot verify budget compliance: no current or matched historical price"
+                    )
+                    product["budget_compliance"] = "UNVERIFIED_NO_PRICE"
+
+        return _attach_free_market_price_discovery(semantic_results, query)
 
     # 5. Semantic search without a budget.
     if query is None:
@@ -540,4 +827,4 @@ def search_products(
     for product in results:
         product["search_mode"] = "semantic_rag"
 
-    return results
+    return _attach_free_market_price_discovery(results, query)

@@ -57,3 +57,24 @@ data/raw/waffari/
 
 
 tests/*_backup.py
+
+# External MIT-licensed price scraper checkout (installed locally)
+integrations/egypt-price-scraper/
+
+# Local environments
+.venv/
+.venv_linux/
+venv/
+__pycache__/
+.pytest_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Backup files
+*.bak
+
+# Runtime files
+*.log

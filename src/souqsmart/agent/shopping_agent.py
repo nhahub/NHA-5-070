@@ -42,6 +42,57 @@ _ACTIVE_REQUEST_BUDGET: ContextVar[float | None] = ContextVar(
     default=None,
 )
 
+# Mutable constraints belong to one API session. The API passes the session's
+# dictionary into chat_with_agent; ContextVar exposes it only during this turn.
+_ACTIVE_REQUEST_CONSTRAINTS: ContextVar[dict | None] = ContextVar(
+    "souqsmart_active_request_constraints",
+    default=None,
+)
+_ACTIVE_EXPLICIT_CONSTRAINT_KEYS: ContextVar[set[str]] = ContextVar(
+    "souqsmart_active_explicit_constraint_keys",
+    default=set(),
+)
+# Product IDs already shown to the customer in this session. The list is
+# session-owned and is updated only with products actually returned by search.
+_ACTIVE_SHOWN_PRODUCT_IDS: ContextVar[list[str] | None] = ContextVar(
+    "souqsmart_active_shown_product_ids",
+    default=None,
+)
+_ACTIVE_EXCLUDE_SHOWN_PRODUCTS: ContextVar[bool] = ContextVar(
+    "souqsmart_exclude_shown_products",
+    default=False,
+)
+
+
+def _is_show_more_request(message: str) -> bool:
+    """Return True only when the customer explicitly asks for more results."""
+    text = " ".join((message or "").lower().split())
+
+    show_more_phrases = (
+        "show me more",
+        "show more",
+        "more options",
+        "more results",
+        "more products",
+        "more phones",
+        "additional options",
+        "additional results",
+        "other options",
+        "other products",
+        "load more",
+        "next page",
+        "alternatives to",
+        "alternative to",
+        "similar alternatives",
+        "similar products to",
+        "بدائل",
+        "بديل لـ",
+        "منتجات مشابهة",
+    )
+
+    return any(phrase in text for phrase in show_more_phrases)
+
+
 # Collect exact outputs returned by tools during the current customer turn.
 # The API uses this data to render product cards without parsing LLM prose.
 _ACTIVE_TOOL_RESULTS: ContextVar[list[dict] | None] = ContextVar(
@@ -117,6 +168,55 @@ def extract_budget_from_message(message: str) -> float | None:
     return unique_amounts.pop()
 
 
+def extract_explicit_constraints(message: str) -> dict:
+    """Extract unambiguous hard constraints explicitly stated this turn."""
+    if not message:
+        return {}
+
+    text = message.lower()
+    found: dict = {}
+
+    # Numeric hardware requirements. Avoid interpreting model names as RAM/storage.
+    ram = re.search(r"(?:at least|minimum|min\.?|\b)(\d{1,2})\s*gb\s*(?:of\s*)?ram\b|\bram\s*(?:of|:|=)?\s*(\d{1,2})\s*gb\b", text)
+    if ram:
+        found["min_ram_gb"] = int(next(value for value in ram.groups() if value))
+
+    storage = re.search(r"(?:at least|minimum|min\.?|\b)(\d{2,4})\s*gb\s*(?:of\s*)?(?:storage|internal storage)\b|\b(?:storage|internal storage)\s*(?:of|:|=)?\s*(\d{2,4})\s*gb\b", text)
+    if storage:
+        found["min_storage_gb"] = int(next(value for value in storage.groups() if value))
+
+    if re.search(r"\b(5g|5 g)\b", text) and not re.search(r"\b(no|without|not)\s+5g\b", text):
+        found["network"] = "5G"
+    elif re.search(r"\b(4g|4 g)\b", text) and not re.search(r"\b(no|without|not)\s+4g\b", text):
+        found["network"] = "4G"
+
+    if re.search(r"\b(prefer|preferably|ideally)\s+(?:a\s+)?(?:phone with\s+)?high(?:er)?\s+ram\b", text):
+        found["prefer_high_ram"] = True
+    if re.search(r"\b(prefer|preferably|ideally)\s+5g\b", text):
+        found["prefer_5g"] = True
+
+    return found
+
+
+def _clear_constraints_from_message(message: str) -> set[str]:
+    """Recognize explicit removal requests; silence never clears a constraint."""
+    text = (message or "").lower()
+    cleared: set[str] = set()
+    if re.search(r"\b(no|without|remove|drop|取消)\s+(?:the\s+)?(?:budget|price limit)\b|\bno budget limit\b", text):
+        cleared.add("budget")
+    if re.search(r"\b(no|without|remove|drop)\s+(?:the\s+)?ram requirement\b|\bany ram\b", text):
+        cleared.add("min_ram_gb")
+    if re.search(r"\b(no|without|remove|drop)\s+(?:the\s+)?storage requirement\b|\bany storage\b", text):
+        cleared.add("min_storage_gb")
+    if re.search(r"\b(no|without|remove|drop)\s+(?:the\s+)?network requirement\b|\bno network preference\b", text):
+        cleared.add("network")
+    if re.search(r"\b(no longer|don't|do not)\s+prefer\s+high(?:er)?\s+ram\b", text):
+        cleared.add("prefer_high_ram")
+    if re.search(r"\b(no longer|don't|do not)\s+prefer\s+5g\b", text):
+        cleared.add("prefer_5g")
+    return cleared
+
+
 # --------------------------------------------------
 # Tool 1: Unified Product Search
 # --------------------------------------------------
@@ -146,10 +246,42 @@ def search_products(
 
     query = query.strip() if query else None
 
+    constraints = _ACTIVE_REQUEST_CONSTRAINTS.get()
+
+    # Values explicitly supplied by the current model tool call update the
+    # session. Missing values inherit the session's previous requirements.
+    explicit_keys = _ACTIVE_EXPLICIT_CONSTRAINT_KEYS.get()
+    if constraints is not None:
+        if budget is not None and "budget" not in explicit_keys:
+            constraints["budget"] = budget
+        for key, value in {
+            "min_ram_gb": min_ram_gb,
+            "min_storage_gb": min_storage_gb,
+            "network": network,
+        }.items():
+            if value is not None and key not in explicit_keys:
+                constraints[key] = value
+        if prefer_high_ram and "prefer_high_ram" not in explicit_keys:
+            constraints["prefer_high_ram"] = True
+        if prefer_5g and "prefer_5g" not in explicit_keys:
+            constraints["prefer_5g"] = True
+
     request_budget = _ACTIVE_REQUEST_BUDGET.get()
+    # A budget parsed from the customer's current message is authoritative;
+    # never let a model-supplied tool argument overwrite it in session state.
+    if constraints is not None and request_budget is not None:
+        constraints["budget"] = request_budget
+
     effective_budget = (
-        request_budget if request_budget is not None else budget
+        request_budget
+        if request_budget is not None
+        else (constraints.get("budget") if constraints is not None else budget)
     )
+    effective_ram = constraints.get("min_ram_gb", min_ram_gb) if constraints is not None else min_ram_gb
+    effective_storage = constraints.get("min_storage_gb", min_storage_gb) if constraints is not None else min_storage_gb
+    effective_network = constraints.get("network", network) if constraints is not None else network
+    effective_prefer_high_ram = bool(constraints.get("prefer_high_ram", prefer_high_ram)) if constraints is not None else prefer_high_ram
+    effective_prefer_5g = bool(constraints.get("prefer_5g", prefer_5g)) if constraints is not None else prefer_5g
 
     if request_budget is not None and budget != request_budget:
         logger.info(
@@ -169,29 +301,58 @@ def search_products(
         effective_budget,
         budget,
         top_n,
-        min_ram_gb,
-        min_storage_gb,
-        network,
-        prefer_high_ram,
-        prefer_5g,
+        effective_ram,
+        effective_storage,
+        effective_network,
+        effective_prefer_high_ram,
+        effective_prefer_5g,
     )
 
     try:
-        result = _search_products(
+        shown_ids = _ACTIVE_SHOWN_PRODUCT_IDS.get()
+        exclude_previous = _ACTIVE_EXCLUDE_SHOWN_PRODUCTS.get()
+        excluded_ids = set(shown_ids or []) if exclude_previous else set()
+
+        # Over-fetch only for explicit Show More requests, so previously
+        # displayed products can still appear in a refined/new search.
+        # Keep a hard ceiling to avoid unexpectedly large retrieval requests.
+        retrieval_top_n = min(max(top_n, top_n + len(excluded_ids)), 50)
+        raw_result = _search_products(
             query=query,
             budget=effective_budget,
-            top_n=top_n,
-            min_ram_gb=min_ram_gb,
-            min_storage_gb=min_storage_gb,
-            network=network,
-            prefer_high_ram=prefer_high_ram,
-            prefer_5g=prefer_5g,
+            top_n=retrieval_top_n,
+            min_ram_gb=effective_ram,
+            min_storage_gb=effective_storage,
+            network=effective_network,
+            prefer_high_ram=effective_prefer_high_ram,
+            prefer_5g=effective_prefer_5g,
         )
+
+        # Remove previously displayed products and duplicates before returning
+        # tool results to Gemini or the frontend.
+        result = []
+        turn_ids: set[str] = set()
+        new_ids: list[str] = []
+        for product in raw_result:
+            product_id = product.get("product_id") or product.get("canonical_product_id")
+            if product_id and (product_id in excluded_ids or product_id in turn_ids):
+                continue
+            result.append(product)
+            if product_id:
+                turn_ids.add(product_id)
+                new_ids.append(product_id)
+            if len(result) >= top_n:
+                break
+
+        if shown_ids is not None:
+            for product_id in new_ids:
+                if product_id not in shown_ids:
+                    shown_ids.append(product_id)
 
         mode = (
             result[0].get("search_mode", "unknown")
             if result
-            else "no_results"
+            else "no_new_results"
         )
 
         logger.info(
@@ -216,7 +377,7 @@ def search_products(
                 "ram=%s | storage=%s | network=%s | "
                 "price=%s | price_status=%s | "
                 "budget_status=%s | value_score=%s",
-                product.get("canonical_product_id"),
+                product.get("product_id") or product.get("canonical_product_id"),
                 product.get("name"),
                 product.get("ram_gb"),
                 product.get("storage_gb"),
@@ -241,7 +402,7 @@ def search_products(
 def compare_products(
     product_ids: list[str],
 ) -> list[dict]:
-    """Compare products using their canonical product IDs."""
+    """Compare products using IDs returned by the search tool."""
 
     start = perf_counter()
 
@@ -321,7 +482,8 @@ AVAILABLE TOOLS:
 
 2. compare_products
    Use for detailed comparisons between specific products.
-   Use canonical_product_id values returned by previous tool calls.
+   Use product_id values returned by previous search tool calls.
+   These may be LIVE-* discovery IDs or catalog canonical IDs.
    Never invent product IDs.
 
 SEARCH STRATEGY:
@@ -361,31 +523,20 @@ SEARCH STRATEGY:
    When one requirement changes, retain the others unless the
    customer explicitly changes them.
 
-9. PREFERENCE PERSISTENCE:
-   - Preserve customer preferences during the current conversation.
-   - Do not claim that preferences are saved across new chats
-     or backend restarts.
-   - Do not claim that a persistent user profile exists unless
-     the application explicitly confirms persistent storage.
-   - If a customer asks you to remember preferences for future searches,
-     clearly explain that you can use them during the current conversation,
-     but they are not saved to a persistent profile.
-   - Never tell the customer that preferences have been permanently
-     saved when no persistent storage mechanism is available.
+9. Never silently relax mandatory requirements.
 
-10. Never silently relax mandatory requirements.
-
-11. If no products satisfy the mandatory requirements,
+10. If no products satisfy the mandatory requirements,
     explain that no confirmed matches were found.
 
-12. Do not present products with UNKNOWN mandatory specifications
+11. Do not present products with UNKNOWN mandatory specifications
     as confirmed matches.
 
-13. After receiving tool results, use only the products returned
+12. After receiving tool results, use only the products returned
     by the latest relevant tool call.
 
-14. Never substitute a product with another catalog product
-    based on your general knowledge.
+13. Never substitute a product with another product based on your general knowledge.
+14. Live retailer discovery results are valid search results even when they have
+    no canonical_product_id; use their product_id for follow-up comparison.
 
 DATA ACCURACY:
 
@@ -424,20 +575,61 @@ PRICE FRESHNESS:
    do not invent or infer a price.
 
 6. Never treat an unverified or stale offer as a verified price.
+7. `market_price_discovery` contains retailer-page discoveries from the free
+   price provider. These are indicative only, may be stale or variant-mismatched,
+   and must be described as unverified listings to check on the retailer site.
+   Never use them to claim budget compliance, a best verified price, or a value score.
+8. If `market_price_discovery_status` is `provider_not_installed`, explain that
+   the free provider setup has not been run. If it is `provider_error`,
+   `provider_timeout`, or `provider_execution_error`, explain that source access failed.
 
 BUDGET STATUS:
 
-1. If search_mode is "structured":
+1. If search_mode is "live_retailer_discovery":
+   - Results came directly from retailer search pages and are not verified offers.
+   - Do not claim budget compliance, stock confirmation, or best value.
+   - Use product_id for comparison; never require a canonical catalog ID.
+2. If search_mode is "structured":
    - The results were evaluated against eligible offers.
    - Use the returned value scores when explaining rankings.
 
 2. If search_mode is "semantic_fallback":
-   - No eligible priced offers were found.
    - Products were retrieved based on semantic relevance
-     and available technical specifications.
-   - Clearly explain that budget compliance cannot be verified.
-   - Never claim that a product is within the customer's budget.
-   - Do not present a value-for-money ranking.
+     and available technical specifications, not a budget ranking.
+   - Inspect budget_compliance and budget_status for every product.
+   - If budget_compliance is "OVER_BUDGET", state clearly that the
+     current eligible offer exceeds the customer's budget.
+   - If budget_compliance is "HISTORICAL_ABOVE_BUDGET", state that
+     the historical reference exceeds the budget and is not current.
+   - If budget_compliance is "HISTORICAL_ONLY_UNVERIFIED", state that
+     historical references do not establish current budget compliance.
+   - If budget_compliance is "UNVERIFIED_NO_PRICE", state that no
+     current or matched historical price is available.
+   - Never present semantic-fallback products as budget-qualified
+     recommendations or give them a value-for-money ranking.
+
+BUDGET AND SEARCH TRANSPARENCY:
+
+1. If search_mode is "semantic_fallback", explicitly disclose that
+   semantic fallback was used because no eligible priced results
+   were available for the requested budget and constraints.
+
+2. If budget compliance cannot be verified, explicitly state that
+   budget compliance cannot be verified.
+
+3. Never claim that a product is within the customer's budget
+   unless a current, eligible price offer confirms that it is
+   within the customer's budget.
+
+4. Historical prices are reference information only. Never present
+   a historical price as a current offer or use it to claim that
+   current budget compliance has been established.
+
+5. Distinguish clearly between:
+   - A verified current offer within budget.
+   - A verified current offer above budget.
+   - A historical price reference.
+   - No usable price information.
 
 3. If no results are returned, explain the limitation honestly.
 
@@ -473,6 +665,27 @@ RECOMMENDATIONS:
 
 8. If commercial data is missing, explain that price comparison
    and value-for-money ranking cannot be completed.
+
+PRODUCT SEARCH RESPONSE FORMAT:
+
+1. For product search results, provide a concise summary of the outcome.
+2. Do not repeat the full name, specifications, and price details of every
+   returned product in the response; the frontend displays those details
+   in product cards.
+3. State the number of matched products when that information is available.
+4. Clearly disclose important limitations, especially missing verified
+   current prices and unverified budget compliance.
+5. Give recommendation reasoning when the customer explicitly asks why
+   a product is recommended, but keep it focused on returned tool data.
+6. Do not omit a material warning or qualification merely to keep the
+   response short.
+
+PRODUCT COMPARISON RESPONSE FORMAT:
+
+1. Summarize the most important differences between the compared products.
+2. Do not reproduce the entire comparison table in prose; the frontend
+   displays the detailed comparison separately.
+3. Preserve important technical, commercial, and price-freshness caveats.
 
 COMMUNICATION:
 
@@ -525,6 +738,8 @@ def chat_with_agent(
     chat,
     message: str,
     tool_results: list[dict] | None = None,
+    constraints: dict | None = None,
+    shown_product_ids: list[str] | None = None,
 ) -> str:
     """Send a customer message with deterministic request context."""
 
@@ -533,7 +748,21 @@ def chat_with_agent(
 
     logger.info("CUSTOMER_MESSAGE | %s", message)
 
+    # When called through the API this is the persistent dictionary owned by
+    # the current session. Direct/CLI calls receive a temporary dictionary.
+    active_constraints = constraints if constraints is not None else {}
+    cleared_constraints = _clear_constraints_from_message(message)
+    for key in cleared_constraints:
+        active_constraints.pop(key, None)
+
+    explicit_constraints = extract_explicit_constraints(message)
+    active_constraints.update(explicit_constraints)
+
     extracted_budget = extract_budget_from_message(message)
+    if extracted_budget is not None:
+        active_constraints["budget"] = extracted_budget
+    elif "budget" in _clear_constraints_from_message(message):
+        active_constraints.pop("budget", None)
 
     if extracted_budget is not None:
         logger.info(
@@ -546,7 +775,19 @@ def chat_with_agent(
     # The context remains active while Gemini performs automatic
     # function calls inside chat.send_message().
     token = _ACTIVE_REQUEST_BUDGET.set(extracted_budget)
+    constraints_token = _ACTIVE_REQUEST_CONSTRAINTS.set(active_constraints)
+    explicit_token = _ACTIVE_EXPLICIT_CONSTRAINT_KEYS.set(
+        set(explicit_constraints)
+        | cleared_constraints
+        | ({"budget"} if extracted_budget is not None else set())
+    )
     results_token = _ACTIVE_TOOL_RESULTS.set(tool_results)
+    shown_ids_token = _ACTIVE_SHOWN_PRODUCT_IDS.set(
+        shown_product_ids if shown_product_ids is not None else []
+    )
+    exclude_shown_token = _ACTIVE_EXCLUDE_SHOWN_PRODUCTS.set(
+        _is_show_more_request(message)
+    )
     if tool_results is not None:
         tool_results.clear()
 
@@ -573,7 +814,11 @@ def chat_with_agent(
 
     finally:
         _ACTIVE_REQUEST_BUDGET.reset(token)
+        _ACTIVE_REQUEST_CONSTRAINTS.reset(constraints_token)
+        _ACTIVE_EXPLICIT_CONSTRAINT_KEYS.reset(explicit_token)
         _ACTIVE_TOOL_RESULTS.reset(results_token)
+        _ACTIVE_SHOWN_PRODUCT_IDS.reset(shown_ids_token)
+        _ACTIVE_EXCLUDE_SHOWN_PRODUCTS.reset(exclude_shown_token)
 
 
 # --------------------------------------------------

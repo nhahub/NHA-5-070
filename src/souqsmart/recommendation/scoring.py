@@ -105,6 +105,7 @@ def recommend_products(
     min_ram_gb: int | None = None,
     min_storage_gb: int | None = None,
     network: str | None = None,
+    brand: str | None = None,
 ) -> pd.DataFrame:
     """
     Rank eligible product offers by value for money.
@@ -162,7 +163,16 @@ def recommend_products(
         & (candidates["price"] <= budget)
     ].copy()
 
-    # 3. Apply mandatory specifications
+    # 3. Apply an explicit brand constraint when supplied.
+    if brand is not None:
+        brand = str(brand).strip()
+        if brand:
+            candidates = candidates[
+                candidates["brand"].fillna("").astype(str).str.strip().str.casefold()
+                == brand.casefold()
+            ].copy()
+
+    # 4. Apply mandatory specifications
     if min_ram_gb is not None:
         candidates["ram_gb"] = pd.to_numeric(
             candidates["ram_gb"], errors="coerce"
@@ -190,7 +200,7 @@ def recommend_products(
     if candidates.empty:
         return pd.DataFrame()
 
-    # 4. Select the cheapest eligible offer per canonical product
+    # 5. Select the cheapest eligible offer per canonical product
     candidates = (
         candidates.sort_values("price")
         .drop_duplicates(
@@ -200,7 +210,7 @@ def recommend_products(
         .copy()
     )
 
-    # 5. Apply the existing value-scoring model
+    # 6. Apply the existing value-scoring model
     candidates = add_value_scores(candidates)
 
     candidates["budget_remaining"] = (

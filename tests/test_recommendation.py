@@ -37,3 +37,17 @@ def test_recommendation_uses_verified_offers(recommendation_data):
 
     assert len(result) > 0
     assert result["canonical_product_id"].is_unique
+
+
+
+def test_recommendation_respects_explicit_brand(recommendation_data):
+    from souqsmart.recommendation.scoring import recommend_products
+
+    result = recommend_products(
+        recommendation_data,
+        budget=15000,
+        top_n=10,
+        brand="Samsung",
+    )
+
+    assert (result["brand"].str.casefold() == "samsung").all()

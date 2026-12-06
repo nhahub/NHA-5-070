@@ -5,18 +5,19 @@ import pandas as pd
 
 from souqsmart.data.catalog_service import load_recommendation_data
 from souqsmart.data.offer_quality import evaluate_offer_quality
+from souqsmart.data.free_price_provider import search_free_retail_prices
+from souqsmart.data.discovery_registry import get_discovered_products
 from souqsmart.recommendation.scoring import add_value_scores
 
 
 def compare_products(
     product_ids: list[str],
 ) -> list[dict]:
-    """
-    Compare selected canonical products using catalog data.
+    """Compare live retailer discoveries or canonical catalog products.
 
-    Technical comparison remains available even when no eligible
-    commercial offer exists. Commercial metrics require an eligible
-    verified offer with a valid positive price.
+    Live discoveries expose indicative retailer prices separately from
+    verified commercial prices. Catalog comparisons retain the existing
+    offer-quality and value-scoring rules.
     """
 
     if not product_ids:
@@ -27,6 +28,34 @@ def compare_products(
 
     if len(product_ids) != len(set(product_ids)):
         raise ValueError("Duplicate product IDs are not allowed.")
+
+    # Live retailer results are compared directly from the short-lived
+    # discovery registry; they do not need canonical catalog IDs.
+    if any(str(product_id).startswith("LIVE-") for product_id in product_ids):
+        live_products = get_discovered_products(product_ids)
+        by_id = {str(item.get("product_id")): item for item in live_products}
+        missing = [product_id for product_id in product_ids if str(product_id) not in by_id]
+        if missing:
+            raise ValueError(
+                "Live discovery results have expired. Search for the products again before comparing."
+            )
+        rows = []
+        for product_id in product_ids:
+            product = dict(by_id[str(product_id)])
+            discoveries = product.get("market_price_discovery") or []
+            listing = discoveries[0] if discoveries else {}
+            product.update({
+                "comparison_type": "unverified_retailer_discovery",
+                "price": None,
+                "price_status": "Unverified retailer discovery; verify at retailer checkout",
+                "comparison_price": listing.get("price"),
+                "comparison_store": listing.get("store"),
+                "comparison_url": listing.get("url"),
+                "value_score": None,
+                "budget_compliance": "UNVERIFIED_DISCOVERY",
+            })
+            rows.append(product)
+        return rows
 
     offers = load_recommendation_data()
 
@@ -170,4 +199,19 @@ def compare_products(
                 pd.notna(result[column]), None
             )
 
-    return result.to_dict(orient="records")
+    comparison_rows = result.to_dict(orient="records")
+
+    # Attach free retailer-page discoveries separately from verified offers.
+    # These are informational only and never participate in scoring or
+    # verified-price comparison. The provider has a 15-minute query cache.
+    for row in comparison_rows:
+        discovery = search_free_retail_prices(str(row.get("name") or ""))
+        row["market_price_discovery"] = discovery.get("listings", [])[:8]
+        row["market_price_discovery_status"] = discovery.get("price_status")
+        row["market_price_provider"] = discovery.get("provider")
+        row["market_price_sources"] = discovery.get("sources", [])
+        row["market_price_cache_hit"] = discovery.get("cache_hit", False)
+        if discovery.get("message"):
+            row["market_price_provider_message"] = discovery["message"]
+
+    return comparison_rows

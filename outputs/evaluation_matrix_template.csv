@@ -1,0 +1,14 @@
+component,metric,definition,target,evaluation_method,automation,status
+Search Agent,Precision@K,Relevant retrieved products divided by retrieved products,Report baseline,tests/rag_test_cases.json + retriever,Automated,Ready
+Search Agent,Recall@K,Relevant retrieved products divided by all judged relevant products,Report baseline,tests/rag_test_cases.json + retriever,Automated,Ready
+Search Agent,HitRate@K,Queries with at least one relevant result divided by evaluated queries,Report baseline,tests/rag_test_cases.json + retriever,Automated,Ready
+Search Agent,MRR,Mean reciprocal rank of first relevant result,Report baseline,tests/rag_test_cases.json + retriever,Automated,Ready
+Search Agent,Constraint Satisfaction,Returned products satisfy explicit hard constraints,>= 95%,Constraint regression tests,Automated,Existing tests
+Comparison Agent,Comparison Correctness,Fields match catalog values and no unsupported price claims,100%,Compare-tool ground-truth tests,Automated,Existing tests
+Comparison Agent,Tool Selection,Comparison requests invoke comparison tool and discovery requests invoke search tool,100%,Multi-agent routing tests,Automated,Ready
+System,False Price Claims,Unsupported current-price claims,0,Commercial isolation regression tests,Automated,Existing tests
+System,End-to-End Success,Successful chat requests divided by all test requests,>= 95%,API integration suite,Automated,Pending environment run
+System,Cached Retrieval Latency,Median warm query-embedding latency,< 1 sec,Cache benchmark script,Automated,Existing benchmark
+System,Cache Speedup,Warm/cold retrieval latency ratio,Report baseline,Cache benchmark script,Automated,Existing benchmark
+System,User Satisfaction,Good ratings divided by all submitted ratings,Monitor,SQLite feedback analytics,Automated,Live after collection
+System,Good Relevance,Good + relevance ratings divided by all submitted ratings,Monitor,SQLite feedback analytics,Automated,Live after collection

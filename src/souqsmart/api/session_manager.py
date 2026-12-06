@@ -3,6 +3,7 @@ import threading
 import uuid
 
 from souqsmart.agent.shopping_agent import create_shopping_chat
+from souqsmart.agent.multi_agent import create_agent_chats
 
 
 class SessionManager:
@@ -20,11 +21,17 @@ class SessionManager:
     def create_session(self):
         session_id = str(uuid.uuid4())
         chat = create_shopping_chat()
+        agents = None
 
         with self._lock:
             self._sessions[session_id] = {
                 "chat": chat,
+                "agents": agents,
                 "lock": threading.Lock(),
+                # Explicit shopping requirements persist only within this session.
+                "constraints": {},
+                # Canonical product IDs already displayed in this session.
+                "shown_product_ids": [],
             }
 
         return session_id

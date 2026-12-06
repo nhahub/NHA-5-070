@@ -53,13 +53,15 @@ class ScriptedGeminiChat:
             assert len(result) == 2
             return SimpleNamespace(text="Comparison completed from tool data.")
 
-        # The scripted model simulates retaining the original constraints
-        # from conversation history on the follow-up search.
+        # Deliberately omit all saved constraints on the follow-up. The
+        # application/session layer, not this model double, must restore them.
         if "same requirements" in normalized:
             result = shopping_agent.search_products(
                 query="Samsung smartphone",
-                budget=15000,
-                min_ram_gb=8,
+                budget=None,
+                min_ram_gb=None,
+                min_storage_gb=None,
+                network=None,
             )
         else:
             # Deliberately pass a wrong budget. The deterministic request
@@ -80,7 +82,21 @@ def test_multi_turn_budget_preferences_and_search_to_compare_flow(monkeypatch):
 
     def fake_search(**kwargs):
         search_calls.append(kwargs)
-        return [dict(product) for product in PRODUCTS]
+        if len(search_calls) == 1:
+            return [dict(product) for product in PRODUCTS]
+        return [
+            dict(product) for product in PRODUCTS
+        ] + [
+            {
+                "canonical_product_id": "PHN-003",
+                "name": "Samsung Galaxy C",
+                "price": 13000,
+                "search_mode": "structured",
+                "budget_status": "within_budget",
+                "price_status": "Verified",
+                "ram_gb": 8,
+            }
+        ]
 
     def fake_compare(product_ids):
         compare_calls.append(product_ids)
@@ -117,6 +133,8 @@ def test_multi_turn_budget_preferences_and_search_to_compare_flow(monkeypatch):
         "Find a smartphone with a maximum budget of 15,000 EGP "
         "and at least 8GB RAM.",
         tool_results=first_turn_tools,
+        constraints=session["constraints"],
+        shown_product_ids=session["shown_product_ids"],
     )
 
     second_turn_tools = []
@@ -124,6 +142,8 @@ def test_multi_turn_budget_preferences_and_search_to_compare_flow(monkeypatch):
         session["chat"],
         "Show Samsung options with the same requirements.",
         tool_results=second_turn_tools,
+        constraints=session["constraints"],
+        shown_product_ids=session["shown_product_ids"],
     )
 
     third_turn_tools = []
@@ -131,6 +151,8 @@ def test_multi_turn_budget_preferences_and_search_to_compare_flow(monkeypatch):
         session["chat"],
         "Compare those two products.",
         tool_results=third_turn_tools,
+        constraints=session["constraints"],
+        shown_product_ids=session["shown_product_ids"],
     )
 
     assert first_reply and second_reply and third_reply
@@ -140,10 +162,20 @@ def test_multi_turn_budget_preferences_and_search_to_compare_flow(monkeypatch):
     assert search_calls[0]["budget"] == 15000.0
     assert search_calls[0]["min_ram_gb"] == 8
 
-    # Follow-up search retains budget and RAM constraint when supplied by
-    # the conversation-aware model/tool call.
-    assert search_calls[1]["budget"] == 15000
+    # Follow-up search retains constraints from the session even though the
+    # scripted model deliberately omitted them from its tool call.
+    assert search_calls[1]["budget"] == 15000.0
     assert search_calls[1]["min_ram_gb"] == 8
+    # A refined search is not "Show More": previously shown products may
+    # appear again when they satisfy the updated search context.
+    assert search_calls[1]["top_n"] == 5
+    assert [
+        p["canonical_product_id"]
+        for p in second_turn_tools[0]["results"]
+    ] == ["PHN-001", "PHN-002", "PHN-003"]
+    assert session["shown_product_ids"] == ["PHN-001", "PHN-002", "PHN-003"]
+    assert session["constraints"]["budget"] == 15000.0
+    assert session["constraints"]["min_ram_gb"] == 8
 
     # The third turn uses canonical IDs from the preceding search flow.
     assert compare_calls == [["PHN-001", "PHN-002"]]
@@ -175,6 +207,12 @@ def test_session_manager_keeps_sessions_isolated(monkeypatch):
 
     assert first_id != second_id
     assert first["chat"] is not second["chat"]
+    assert first["constraints"] is not second["constraints"]
+    assert first["shown_product_ids"] is not second["shown_product_ids"]
+    first["shown_product_ids"].append("PHN-001")
+    assert second["shown_product_ids"] == []
+    first["constraints"]["budget"] = 15000
+    assert "budget" not in second["constraints"]
     assert len(created_chats) == 2
 
 
@@ -224,3 +262,84 @@ def test_search_mode_metadata_is_preserved_for_truthful_reporting(monkeypatch):
     assert 'search_mode is "semantic_fallback"' in instruction
     assert "budget compliance cannot be verified" in instruction
     assert "Never claim that a product is within the customer's budget" in instruction
+
+
+def test_show_more_excludes_previously_shown_products_and_overfetches(monkeypatch):
+    calls = []
+    candidates = [
+        {"canonical_product_id": f"PHN-{i:03d}", "name": f"Phone {i}"}
+        for i in range(1, 6)
+    ]
+
+    def fake_search(**kwargs):
+        calls.append(kwargs)
+        return [dict(item) for item in candidates[:kwargs["top_n"]]]
+
+    monkeypatch.setattr(shopping_agent, "_search_products", fake_search)
+
+    class TwoTurnChat:
+        def __init__(self):
+            self.turn = 0
+
+        def send_message(self, message):
+            self.turn += 1
+            results = shopping_agent.search_products(
+                query="smartphone",
+                top_n=2,
+            )
+            return SimpleNamespace(text=str([p["canonical_product_id"] for p in results]))
+
+    chat = TwoTurnChat()
+    shown_ids = []
+    first_tools, second_tools = [], []
+    shopping_agent.chat_with_agent(
+        chat, "Find phones", tool_results=first_tools,
+        constraints={}, shown_product_ids=shown_ids,
+    )
+    shopping_agent.chat_with_agent(
+        chat, "Show me more options", tool_results=second_tools,
+        constraints={}, shown_product_ids=shown_ids,
+    )
+
+    first_ids = [p["canonical_product_id"] for p in first_tools[0]["results"]]
+    second_ids = [p["canonical_product_id"] for p in second_tools[0]["results"]]
+    assert first_ids == ["PHN-001", "PHN-002"]
+    assert second_ids == ["PHN-003", "PHN-004"]
+    assert not (set(first_ids) & set(second_ids))
+    assert calls[0]["top_n"] == 2
+    assert calls[1]["top_n"] == 4
+    assert shown_ids == ["PHN-001", "PHN-002", "PHN-003", "PHN-004"]
+
+
+def test_explicit_follow_up_updates_saved_constraints(monkeypatch):
+    calls = []
+
+    def fake_search(**kwargs):
+        calls.append(kwargs)
+        return [dict(PRODUCTS[0])]
+
+    monkeypatch.setattr(shopping_agent, "_search_products", fake_search)
+
+    class SingleSearchChat:
+        def send_message(self, message):
+            # Deliberately stale model arguments must not override the
+            # customer's explicit new budget/RAM requirements.
+            shopping_agent.search_products(
+                query="Samsung smartphone",
+                budget=99999,
+                min_ram_gb=8,
+            )
+            return SimpleNamespace(text="Updated search completed.")
+
+    constraints = {"budget": 15000.0, "min_ram_gb": 8}
+    reply = shopping_agent.chat_with_agent(
+        SingleSearchChat(),
+        "Increase the maximum budget to 18,000 EGP and require at least 12GB RAM.",
+        constraints=constraints,
+    )
+
+    assert reply
+    assert calls[0]["budget"] == 18000.0
+    assert calls[0]["min_ram_gb"] == 12
+    assert constraints["budget"] == 18000.0
+    assert constraints["min_ram_gb"] == 12

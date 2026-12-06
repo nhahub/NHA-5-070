@@ -40,3 +40,32 @@ def test_compare_allows_unverified_products_without_commercial_data():
     for item in results:
         assert item["price"] is None
         assert item["price_status"] == "No current eligible offer"
+
+
+def test_compare_live_discovery_products(monkeypatch):
+    from souqsmart.data.discovery_registry import register_discovered_product
+    from souqsmart.tools import compare_tool
+
+    products = [
+        {
+            "product_id": "LIVE-AAA", "canonical_product_id": None,
+            "name": "Samsung A17 4GB RAM 128GB", "ram_gb": 4,
+            "storage_gb": 128, "network": "4G", "price": None,
+            "market_price_discovery": [{"store": "Store A", "price": 12000, "url": "https://example.com/a"}],
+        },
+        {
+            "product_id": "LIVE-BBB", "canonical_product_id": None,
+            "name": "Samsung A17 8GB RAM 256GB", "ram_gb": 8,
+            "storage_gb": 256, "network": "5G", "price": None,
+            "market_price_discovery": [{"store": "Store B", "price": 15000, "url": "https://example.com/b"}],
+        },
+    ]
+    for product in products:
+        register_discovered_product(product["product_id"], product)
+
+    rows = compare_tool.compare_products(["LIVE-AAA", "LIVE-BBB"])
+    assert len(rows) == 2
+    assert rows[0]["comparison_type"] == "unverified_retailer_discovery"
+    assert rows[0]["comparison_price"] == 12000
+    assert rows[0]["price"] is None
+    assert rows[1]["ram_gb"] == 8
