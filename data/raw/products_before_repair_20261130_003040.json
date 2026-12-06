@@ -1,0 +1,1271 @@
+[
+    {
+        "value":  [
+                      {
+                          "product_id":  "PHN-001",
+                          "name":  "Samsung Galaxy S26 Ultra",
+                          "brand":  "Samsung",
+                          "category":  "smartphones",
+                          "description":  "Samsung Galaxy S26 Ultra smartphone, 256GB storage, 12GB RAM, 5G.",
+                          "specifications":  {
+                                                 "storage_gb":  256,
+                                                 "ram_gb":  12,
+                                                 "network":  "5G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Ehab Center Egypt",
+                                             "price":  "71399",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-002",
+                          "name":  "Samsung Galaxy A57",
+                          "brand":  "Samsung",
+                          "category":  "smartphones",
+                          "description":  "Samsung Galaxy A57 smartphone, 256GB storage, 12GB RAM, 5G.",
+                          "specifications":  {
+                                                 "storage_gb":  256,
+                                                 "ram_gb":  12,
+                                                 "network":  "5G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Aman Stores Egypt",
+                                             "price":  "33900",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-003",
+                          "name":  "Honor Play 20A",
+                          "brand":  "Honor",
+                          "category":  "smartphones",
+                          "description":  "Honor Play 20A smartphone, 64GB storage, 4GB RAM, 4G.",
+                          "specifications":  {
+                                                 "storage_gb":  64,
+                                                 "ram_gb":  4,
+                                                 "network":  "4G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Technology Valley Egypt",
+                                             "price":  "7777",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-004",
+                          "name":  "Samsung Galaxy A08",
+                          "brand":  "Samsung",
+                          "category":  "smartphones",
+                          "description":  "Samsung Galaxy A08 smartphone, 128GB storage, 6GB RAM, 4G.",
+                          "specifications":  {
+                                                 "storage_gb":  128,
+                                                 "ram_gb":  6,
+                                                 "network":  "4G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Raneen Egypt",
+                                             "price":  "12799",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-005",
+                          "name":  "Honor X7E",
+                          "brand":  "Honor",
+                          "category":  "smartphones",
+                          "description":  "Honor X7E smartphone, 256GB storage, 6GB RAM, 4G.",
+                          "specifications":  {
+                                                 "storage_gb":  256,
+                                                 "ram_gb":  6,
+                                                 "network":  "4G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Technology Valley Egypt",
+                                             "price":  "13777",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-006",
+                          "name":  "Samsung Galaxy A18",
+                          "brand":  "Samsung",
+                          "category":  "smartphones",
+                          "description":  "Samsung Galaxy A18 smartphone, 128GB storage, 6GB RAM, 4G.",
+                          "specifications":  {
+                                                 "storage_gb":  128,
+                                                 "ram_gb":  6,
+                                                 "network":  "4G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Elghazawy Egypt",
+                                             "price":  "13999",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-007",
+                          "name":  "Samsung Galaxy A37",
+                          "brand":  "Samsung",
+                          "category":  "smartphones",
+                          "description":  "Samsung Galaxy A37 smartphone, 256GB storage, 8GB RAM, 5G.",
+                          "specifications":  {
+                                                 "storage_gb":  256,
+                                                 "ram_gb":  8,
+                                                 "network":  "5G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Raneen Egypt",
+                                             "price":  "23499",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-008",
+                          "name":  "Samsung Galaxy A37",
+                          "brand":  "Samsung",
+                          "category":  "smartphones",
+                          "description":  "Samsung Galaxy A37 smartphone, 256GB storage, 12GB RAM, 5G.",
+                          "specifications":  {
+                                                 "storage_gb":  256,
+                                                 "ram_gb":  12,
+                                                 "network":  "5G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Raneen Egypt",
+                                             "price":  "25799",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-009",
+                          "name":  "Apple iPhone 15",
+                          "brand":  "Apple",
+                          "category":  "smartphones",
+                          "description":  "Apple iPhone 15 smartphone, 128GB storage, 5G.",
+                          "specifications":  {
+                                                 "storage_gb":  128,
+                                                 "network":  "5G",
+                                                 "ram_gb":  6
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Elshennawy Stores Egypt",
+                                             "price":  "35500",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-010",
+                          "name":  "Samsung Galaxy S26",
+                          "brand":  "Samsung",
+                          "category":  "smartphones",
+                          "description":  "Samsung Galaxy S26 smartphone, 256GB storage, 12GB RAM, 5G.",
+                          "specifications":  {
+                                                 "storage_gb":  256,
+                                                 "ram_gb":  12,
+                                                 "network":  "5G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Etisal Stores Egypt",
+                                             "price":  "47999",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-011",
+                          "name":  "Samsung Galaxy A08",
+                          "brand":  "Samsung",
+                          "category":  "smartphones",
+                          "description":  "Samsung Galaxy A08 smartphone, 128GB storage, 4GB RAM, 4G.",
+                          "specifications":  {
+                                                 "storage_gb":  128,
+                                                 "ram_gb":  4,
+                                                 "network":  "4G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Raneen Egypt",
+                                             "price":  "10999",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-012",
+                          "name":  "Honor X7E",
+                          "brand":  "Honor",
+                          "category":  "smartphones",
+                          "description":  "Honor X7E smartphone, 128GB storage, 6GB RAM, 4G.",
+                          "specifications":  {
+                                                 "storage_gb":  128,
+                                                 "ram_gb":  6,
+                                                 "network":  "4G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Technology Valley Egypt",
+                                             "price":  "11555",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-013",
+                          "name":  "Samsung Galaxy A17",
+                          "brand":  "Samsung",
+                          "category":  "smartphones",
+                          "description":  "Samsung Galaxy A17 smartphone, 256GB storage, 8GB RAM, 4G.",
+                          "specifications":  {
+                                                 "storage_gb":  256,
+                                                 "ram_gb":  8,
+                                                 "network":  "4G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Raneen Egypt",
+                                             "price":  "16699",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-014",
+                          "name":  "Samsung Galaxy A17",
+                          "brand":  "Samsung",
+                          "category":  "smartphones",
+                          "description":  "Samsung Galaxy A17 smartphone, 256GB storage, 8GB RAM, 5G.",
+                          "specifications":  {
+                                                 "storage_gb":  256,
+                                                 "ram_gb":  8,
+                                                 "network":  "5G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Vodafone Egypt",
+                                             "price":  "18499",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-015",
+                          "name":  "Samsung Galaxy A18",
+                          "brand":  "Samsung",
+                          "category":  "smartphones",
+                          "description":  "Samsung Galaxy A18 smartphone, 256GB storage, 8GB RAM, 4G.",
+                          "specifications":  {
+                                                 "storage_gb":  256,
+                                                 "ram_gb":  8,
+                                                 "network":  "4G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Raneen Egypt",
+                                             "price":  "19829",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-016",
+                          "name":  "OPPO Reno 16F",
+                          "brand":  "OPPO",
+                          "category":  "smartphones",
+                          "description":  "OPPO Reno 16F smartphone, 256GB storage, 12GB RAM, 5G.",
+                          "specifications":  {
+                                                 "storage_gb":  256,
+                                                 "ram_gb":  12,
+                                                 "network":  "5G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Raneen Egypt",
+                                             "price":  "31569",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones?page=2",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-017",
+                          "name":  "Honor 600",
+                          "brand":  "Honor",
+                          "category":  "smartphones",
+                          "description":  "Honor 600 smartphone, 256GB storage, 12GB RAM, 5G.",
+                          "specifications":  {
+                                                 "storage_gb":  256,
+                                                 "ram_gb":  12,
+                                                 "network":  "5G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Elghazawy Egypt",
+                                             "price":  "31999",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones?page=2",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-018",
+                          "name":  "Samsung Galaxy A07s",
+                          "brand":  "Samsung",
+                          "category":  "smartphones",
+                          "description":  "Samsung Galaxy A07s smartphone, 64GB storage, 4GB RAM, 4G.",
+                          "specifications":  {
+                                                 "storage_gb":  64,
+                                                 "ram_gb":  4,
+                                                 "network":  "4G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Elghazawy Egypt",
+                                             "price":  "8599",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones?page=2",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-019",
+                          "name":  "vivo Y11D",
+                          "brand":  "vivo",
+                          "category":  "smartphones",
+                          "description":  "vivo Y11D smartphone, 128GB storage, 4GB RAM.",
+                          "specifications":  {
+                                                 "storage_gb":  128,
+                                                 "ram_gb":  4
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Hyper One Egypt",
+                                             "price":  "9499",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones?page=2",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-020",
+                          "name":  "OPPO A6X",
+                          "brand":  "OPPO",
+                          "category":  "smartphones",
+                          "description":  "OPPO A6X smartphone, 128GB storage, 4GB RAM.",
+                          "specifications":  {
+                                                 "storage_gb":  128,
+                                                 "ram_gb":  4
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Hyper One Egypt",
+                                             "price":  "10799",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones?page=2",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-021",
+                          "name":  "realme C100X",
+                          "brand":  "realme",
+                          "category":  "smartphones",
+                          "description":  "realme C100X smartphone, 128GB storage, 6GB RAM, 4G.",
+                          "specifications":  {
+                                                 "storage_gb":  128,
+                                                 "ram_gb":  6,
+                                                 "network":  "4G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Elghazawy Egypt",
+                                             "price":  "11999",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones?page=2",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-022",
+                          "name":  "Samsung Galaxy A18",
+                          "brand":  "Samsung",
+                          "category":  "smartphones",
+                          "description":  "Samsung Galaxy A18 smartphone, 128GB storage, 4GB RAM, 4G.",
+                          "specifications":  {
+                                                 "storage_gb":  128,
+                                                 "ram_gb":  4,
+                                                 "network":  "4G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Ehab Center Egypt",
+                                             "price":  "12895",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones?page=2",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-023",
+                          "name":  "Xiaomi Redmi 17",
+                          "brand":  "Xiaomi",
+                          "category":  "smartphones",
+                          "description":  "Xiaomi Redmi 17 smartphone, 256GB storage, 6GB RAM.",
+                          "specifications":  {
+                                                 "storage_gb":  256,
+                                                 "ram_gb":  6
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Etisal Stores Egypt",
+                                             "price":  "14648",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones?page=2",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-024",
+                          "name":  "Infinix Note Edge",
+                          "brand":  "Infinix",
+                          "category":  "smartphones",
+                          "description":  "Infinix Note Edge smartphone, 256GB storage, 8GB RAM, 5G.",
+                          "specifications":  {
+                                                 "storage_gb":  256,
+                                                 "ram_gb":  8,
+                                                 "network":  "5G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "B.TECH Egypt",
+                                             "price":  "15000",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones?page=2",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-025",
+                          "name":  "OPPO A6",
+                          "brand":  "OPPO",
+                          "category":  "smartphones",
+                          "description":  "OPPO A6 smartphone, 256GB storage, 8GB RAM, 4G.",
+                          "specifications":  {
+                                                 "storage_gb":  256,
+                                                 "ram_gb":  8,
+                                                 "network":  "4G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Elghazawy Egypt",
+                                             "price":  "16699",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones?page=2",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-026",
+                          "name":  "OPPO A6",
+                          "brand":  "OPPO",
+                          "category":  "smartphones",
+                          "description":  "OPPO A6 smartphone, 256GB storage, 8GB RAM, 5G.",
+                          "specifications":  {
+                                                 "storage_gb":  256,
+                                                 "ram_gb":  8,
+                                                 "network":  "5G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Hyper One Egypt",
+                                             "price":  "18499",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones?page=2",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-027",
+                          "name":  "vivo Y500",
+                          "brand":  "vivo",
+                          "category":  "smartphones",
+                          "description":  "vivo Y500 smartphone, 256GB storage, 8GB RAM, 4G.",
+                          "specifications":  {
+                                                 "storage_gb":  256,
+                                                 "ram_gb":  8,
+                                                 "network":  "4G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Raneen Egypt",
+                                             "price":  "18999",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones?page=2",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-028",
+                          "name":  "Honor 600 Lite",
+                          "brand":  "Honor",
+                          "category":  "smartphones",
+                          "description":  "Honor 600 Lite smartphone, 128GB storage, 8GB RAM, 5G.",
+                          "specifications":  {
+                                                 "storage_gb":  128,
+                                                 "ram_gb":  8,
+                                                 "network":  "5G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Carrefour Egypt",
+                                             "price":  "18999",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones?page=2",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-029",
+                          "name":  "Samsung Galaxy S25 Ultra",
+                          "brand":  "Samsung",
+                          "category":  "smartphones",
+                          "description":  "Samsung Galaxy S25 Ultra smartphone, 512GB storage, 12GB RAM, 4G.",
+                          "specifications":  {
+                                                 "storage_gb":  512,
+                                                 "ram_gb":  12,
+                                                 "network":  "4G"
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "B.TECH Egypt",
+                                             "price":  "68360",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones?page=2",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-030",
+                          "name":  "OPPO A6X",
+                          "brand":  "OPPO",
+                          "category":  "smartphones",
+                          "description":  "OPPO A6X smartphone, 64GB storage, 4GB RAM.",
+                          "specifications":  {
+                                                 "storage_gb":  64,
+                                                 "ram_gb":  4
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Hyper One Egypt",
+                                             "price":  "9050",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://priceteq.com/eg/phones?page=2",
+                                             "price_checked_at":  "2026-11-17T12:00:00+02:00",
+                                             "availability":  "available"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-031",
+                          "name":  "Samsung Galaxy A08",
+                          "brand":  "Samsung",
+                          "category":  "smartphones",
+                          "description":  "Samsung Galaxy A08 smartphone, 6GB RAM, 128GB storage, 4G.",
+                          "specifications":  {
+                                                 "network":  "4G",
+                                                 "ram_gb":  6,
+                                                 "storage_gb":  128
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Dream 2000",
+                                             "price":  "12990",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://kolasaar.com/eg/en/phones/samsung-galaxy-a08-128-6gb-ram/",
+                                             "price_checked_at":  "2026-10-23T00:00:00+02:00",
+                                             "availability":  "unknown"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-032",
+                          "name":  "Xiaomi Redmi 17",
+                          "brand":  "Xiaomi",
+                          "category":  "smartphones",
+                          "description":  "Xiaomi Redmi 17 smartphone, 4GB RAM, 256GB storage, 5G.",
+                          "specifications":  {
+                                                 "network":  "5G",
+                                                 "ram_gb":  4,
+                                                 "storage_gb":  256
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Jumia",
+                                             "price":  "12999",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://kolasaar.com/eg/en/phones/xiaomi-redmi-17-256-4gb-ram-2/",
+                                             "price_checked_at":  "2026-10-21T00:00:00+02:00",
+                                             "availability":  "unknown"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-033",
+                          "name":  "Samsung Galaxy A07",
+                          "brand":  "Samsung",
+                          "category":  "smartphones",
+                          "description":  "Samsung Galaxy A07 smartphone, 8GB RAM, 256GB storage, 4G.",
+                          "specifications":  {
+                                                 "network":  "4G",
+                                                 "ram_gb":  8,
+                                                 "storage_gb":  256
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Jumia",
+                                             "price":  "13099",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://kolasaar.com/eg/en/phones/samsung-6-7inch-256/",
+                                             "price_checked_at":  "2026-10-23T00:00:00+02:00",
+                                             "availability":  "unknown"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-034",
+                          "name":  "vivo Y31D",
+                          "brand":  "vivo",
+                          "category":  "smartphones",
+                          "description":  "vivo Y31D smartphone, 6GB RAM, 128GB storage, 4G.",
+                          "specifications":  {
+                                                 "network":  "4G",
+                                                 "ram_gb":  6,
+                                                 "storage_gb":  128
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Noon",
+                                             "price":  "13500",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://kolasaar.com/eg/en/phones/vivo-y31d-128/",
+                                             "price_checked_at":  "2026-10-23T00:00:00+02:00",
+                                             "availability":  "unknown"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-035",
+                          "name":  "Samsung Galaxy A07",
+                          "brand":  "Samsung",
+                          "category":  "smartphones",
+                          "description":  "Samsung Galaxy A07 smartphone, 8GB RAM, 256GB storage, 4G.",
+                          "specifications":  {
+                                                 "network":  "4G",
+                                                 "ram_gb":  8,
+                                                 "storage_gb":  256
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Raneen",
+                                             "price":  "13500",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://kolasaar.com/eg/en/phones/samsung-galaxy-a07-256/",
+                                             "price_checked_at":  "2026-10-23T00:00:00+02:00",
+                                             "availability":  "unknown"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-036",
+                          "name":  "Honor X7E",
+                          "brand":  "Honor",
+                          "category":  "smartphones",
+                          "description":  "Honor X7E smartphone, 6GB RAM, 256GB storage, 4G.",
+                          "specifications":  {
+                                                 "network":  "4G",
+                                                 "ram_gb":  6,
+                                                 "storage_gb":  256
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Raneen",
+                                             "price":  "13579",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://kolasaar.com/eg/en/phones/honor-x7e-256/",
+                                             "price_checked_at":  "2026-10-23T00:00:00+02:00",
+                                             "availability":  "unknown"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-037",
+                          "name":  "vivo Y21",
+                          "brand":  "vivo",
+                          "category":  "smartphones",
+                          "description":  "vivo Y21 smartphone, 4GB RAM, 128GB storage, 5G.",
+                          "specifications":  {
+                                                 "network":  "5G",
+                                                 "ram_gb":  4,
+                                                 "storage_gb":  128
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Noon",
+                                             "price":  "13740",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://kolasaar.com/eg/en/phones/vivo-y21-128/",
+                                             "price_checked_at":  "2026-10-23T00:00:00+02:00",
+                                             "availability":  "unknown"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-038",
+                          "name":  "Infinix Hot 70",
+                          "brand":  "Infinix",
+                          "category":  "smartphones",
+                          "description":  "Infinix Hot 70 smartphone, 8GB RAM, 256GB storage, 4G.",
+                          "specifications":  {
+                                                 "network":  "4G",
+                                                 "ram_gb":  8,
+                                                 "storage_gb":  256
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Noon",
+                                             "price":  "13913",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://kolasaar.com/eg/en/phones/infinix-hot-70-256/",
+                                             "price_checked_at":  "2026-10-23T00:00:00+02:00",
+                                             "availability":  "unknown"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-039",
+                          "name":  "Xiaomi Redmi 17",
+                          "brand":  "Xiaomi",
+                          "category":  "smartphones",
+                          "description":  "Xiaomi Redmi 17 smartphone, 6GB RAM, 256GB storage, 5G.",
+                          "specifications":  {
+                                                 "network":  "5G",
+                                                 "ram_gb":  6,
+                                                 "storage_gb":  256
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Jumia",
+                                             "price":  "13999",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://kolasaar.com/eg/en/phones/xiaomi-redmi-17-256-6gb-ram-2/",
+                                             "price_checked_at":  "2026-10-23T00:00:00+02:00",
+                                             "availability":  "unknown"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-040",
+                          "name":  "Honor X7d",
+                          "brand":  "Honor",
+                          "category":  "smartphones",
+                          "description":  "Honor X7d smartphone, 8GB RAM, 256GB storage, 4G.",
+                          "specifications":  {
+                                                 "network":  "4G",
+                                                 "ram_gb":  8,
+                                                 "storage_gb":  256
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Noon",
+                                             "price":  "14225",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://kolasaar.com/eg/en/phones/honor-x7d-256/",
+                                             "price_checked_at":  "2026-10-23T00:00:00+02:00",
+                                             "availability":  "unknown"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-041",
+                          "name":  "realme C85",
+                          "brand":  "realme",
+                          "category":  "smartphones",
+                          "description":  "realme C85 smartphone, 8GB RAM, 256GB storage, 4G.",
+                          "specifications":  {
+                                                 "network":  "4G",
+                                                 "ram_gb":  8,
+                                                 "storage_gb":  256
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Amazon.eg",
+                                             "price":  "14300",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://kolasaar.com/eg/en/phones/realme-c85-256-2/",
+                                             "price_checked_at":  "2026-10-23T00:00:00+02:00",
+                                             "availability":  "unknown"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-042",
+                          "name":  "Samsung Galaxy A17",
+                          "brand":  "Samsung",
+                          "category":  "smartphones",
+                          "description":  "Samsung Galaxy A17 smartphone, 6GB RAM, 128GB storage, 5G.",
+                          "specifications":  {
+                                                 "network":  "5G",
+                                                 "ram_gb":  6,
+                                                 "storage_gb":  128
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Jumia",
+                                             "price":  "14320",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://kolasaar.com/eg/en/phones/samsung-galaxy-a17-128-2/",
+                                             "price_checked_at":  "2026-10-23T00:00:00+02:00",
+                                             "availability":  "unknown"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-043",
+                          "name":  "realme C85",
+                          "brand":  "realme",
+                          "category":  "smartphones",
+                          "description":  "realme C85 smartphone, 8GB RAM, 256GB storage, 4G.",
+                          "specifications":  {
+                                                 "network":  "4G",
+                                                 "ram_gb":  8,
+                                                 "storage_gb":  256
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Noon",
+                                             "price":  "14399",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://kolasaar.com/eg/en/phones/realme-c85-256/",
+                                             "price_checked_at":  "2026-10-23T00:00:00+02:00",
+                                             "availability":  "unknown"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-044",
+                          "name":  "Honor X7E Plus",
+                          "brand":  "Honor",
+                          "category":  "smartphones",
+                          "description":  "Honor X7E Plus smartphone, 6GB RAM, 128GB storage, 5G.",
+                          "specifications":  {
+                                                 "network":  "5G",
+                                                 "ram_gb":  6,
+                                                 "storage_gb":  128
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Raneen",
+                                             "price":  "14795",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://kolasaar.com/eg/en/phones/honor-x7e-plus-128/",
+                                             "price_checked_at":  "2026-10-23T00:00:00+02:00",
+                                             "availability":  "unknown"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-045",
+                          "name":  "Motorola G56",
+                          "brand":  "Motorola",
+                          "category":  "smartphones",
+                          "description":  "Motorola G56 smartphone, 12GB RAM, 256GB storage, 5G.",
+                          "specifications":  {
+                                                 "network":  "5G",
+                                                 "ram_gb":  12,
+                                                 "storage_gb":  256
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Raneen",
+                                             "price":  "14999",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://kolasaar.com/eg/en/phones/motorola-g56-256/",
+                                             "price_checked_at":  "2026-10-23T00:00:00+02:00",
+                                             "availability":  "unknown"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-046",
+                          "name":  "Motorola G85",
+                          "brand":  "Motorola",
+                          "category":  "smartphones",
+                          "description":  "Motorola G85 smartphone, 12GB RAM, 256GB storage, 5G.",
+                          "specifications":  {
+                                                 "network":  "5G",
+                                                 "ram_gb":  12,
+                                                 "storage_gb":  256
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Noon",
+                                             "price":  "15699",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://kolasaar.com/eg/en/phones/motorola-g85-256/",
+                                             "price_checked_at":  "2026-10-23T00:00:00+02:00",
+                                             "availability":  "unknown"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-047",
+                          "name":  "Samsung Galaxy A26",
+                          "brand":  "Samsung",
+                          "category":  "smartphones",
+                          "description":  "Samsung Galaxy A26 smartphone, 6GB RAM, 128GB storage, 5G.",
+                          "specifications":  {
+                                                 "network":  "5G",
+                                                 "ram_gb":  6,
+                                                 "storage_gb":  128
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Raneen",
+                                             "price":  "16150",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://kolasaar.com/eg/en/phones/samsung-galaxy-a26-128/",
+                                             "price_checked_at":  "2026-10-23T00:00:00+02:00",
+                                             "availability":  "unknown"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-048",
+                          "name":  "Samsung Galaxy A17",
+                          "brand":  "Samsung",
+                          "category":  "smartphones",
+                          "description":  "Samsung Galaxy A17 smartphone, 8GB RAM, 256GB storage, 4G.",
+                          "specifications":  {
+                                                 "network":  "4G",
+                                                 "ram_gb":  8,
+                                                 "storage_gb":  256
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Amazon.eg",
+                                             "price":  "16499",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://kolasaar.com/eg/en/phones/samsung-galaxy-a17-256-3/",
+                                             "price_checked_at":  "2026-10-23T00:00:00+02:00",
+                                             "availability":  "unknown"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-049",
+                          "name":  "OPPO A6",
+                          "brand":  "OPPO",
+                          "category":  "smartphones",
+                          "description":  "OPPO A6 smartphone, 8GB RAM, 256GB storage, 4G.",
+                          "specifications":  {
+                                                 "network":  "4G",
+                                                 "ram_gb":  8,
+                                                 "storage_gb":  256
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Raneen",
+                                             "price":  "16499",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://kolasaar.com/eg/en/phones/oppo-a6-256-2/",
+                                             "price_checked_at":  "2026-10-23T00:00:00+02:00",
+                                             "availability":  "unknown"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      },
+                      {
+                          "product_id":  "PHN-050",
+                          "name":  "Xiaomi Redmi Note 15",
+                          "brand":  "Xiaomi",
+                          "category":  "smartphones",
+                          "description":  "Xiaomi Redmi Note 15 smartphone, 6GB RAM, 128GB storage, 4G.",
+                          "specifications":  {
+                                                 "network":  "4G",
+                                                 "ram_gb":  6,
+                                                 "storage_gb":  128
+                                             },
+                          "offers":  [
+                                         {
+                                             "store":  "Raneen",
+                                             "price":  "16499",
+                                             "currency":  "EGP",
+                                             "source_url":  "https://kolasaar.com/eg/en/phones/xiaomi-redmi-note-15-128/",
+                                             "price_checked_at":  "2026-10-23T00:00:00+02:00",
+                                             "availability":  "unknown"
+                                         }
+                                     ],
+                          "reviews":  [
+
+                                      ]
+                      }
+                  ],
+        "Count":  50
+    },
+    {
+        "product_id":  "PHN-051",
+        "name":  "Samsung Galaxy A17",
+        "brand":  "Samsung",
+        "category":  "smartphones",
+        "description":  "Samsung Galaxy A17 smartphone, 128GB storage, 4GB RAM, 4G.",
+        "specifications":  {
+                               "storage_gb":  128,
+                               "ram_gb":  4,
+                               "network":  "4G"
+                           },
+        "offers":  [
+
+                   ],
+        "reviews":  [
+
+                    ]
+    }
+]

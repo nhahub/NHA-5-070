@@ -1,0 +1,23 @@
+{
+  "id": "cairocart-galaxy-a17-4-128",
+  "name": "Samsung Galaxy A17 4G - 4GB Ram - 128GB - Blue",
+  "nameEn": "Samsung Galaxy A17 4G - 4GB Ram - 128GB - Blue",
+  "brand": "Samsung Galaxy A17 4G",
+  "category": "phones",
+  "model": "Galaxy A17 4/128",
+  "url": "https://waffari.com/product/samsung-galaxy-a17-4g-4gb-ram-128gb-blue-cairocart-galaxy-a17-4-128",
+  "image": "https://cairocart.com/media/catalog/product/cache/3fe2224b5f54eb8a0efdcdbeda84adc9/n/e/new_project_2__1_2.jpg",
+  "minPrice": 19715,
+  "currency": "EGP",
+  "storeCount": 1,
+  "offers": [
+    {
+      "store": "cairocart",
+      "storeName": "Cairo Cart",
+      "price": 19715,
+      "inStock": true,
+      "url": "https://cairocart.com/samsung-galaxy-a17-4g-4gb-ram-128gb-blue.html?utm_source=waffari.com&utm_medium=referral",
+      "checkedAt": "2026-11-29T01:48:41.311Z"
+    }
+  ]
+}

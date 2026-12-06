@@ -1,0 +1,473 @@
+{
+  "query": {
+    "q": "Samsung Galaxy A17",
+    "category": null,
+    "page": 1,
+    "limit": 20
+  },
+  "total": 194,
+  "page": 1,
+  "pages": 10,
+  "items": [
+    {
+      "id": "noon-N72111934V",
+      "name": "Galaxy A17 Dual SIM 4G Gray 4GB RAM 128GB - Middle East Version ( Pack of 2700 )",
+      "nameEn": "Galaxy A17 Dual SIM 4G Gray 4GB RAM 128GB - Middle East Version ( Pack of 2700 )",
+      "brand": "Samsung",
+      "category": "phones",
+      "model": null,
+      "url": "https://waffari.com/product/samsung-galaxy-a17-dual-sim-4g-gray-4gb-ram-128gb-middle-east-version-pack-2700-noon-N72111934V",
+      "image": null,
+      "minPrice": 14499,
+      "currency": "EGP",
+      "storeCount": 1,
+      "offers": [
+        {
+          "store": "noon",
+          "storeName": "نون",
+          "price": 14499,
+          "inStock": true,
+          "url": "https://www.noon.com/egypt-ar/galaxy-a17-dual-sim-4g-gray-4gb-ram-128gb-middle-east-version-pack-of-2700/N72111934V/p/?utm_source=waffari.com&utm_medium=referral",
+          "checkedAt": "2026-11-23T03:56:35.980Z"
+        }
+      ]
+    },
+    {
+      "id": "jumia-SA024MP25JJHLNAFAMZ",
+      "name": "Samsung Galaxy A17 Dual SIM 4G 6GB - 128GB - Grey",
+      "nameEn": "Samsung Galaxy A17 Dual SIM 4G 6GB - 128GB - Grey",
+      "brand": "Samsung",
+      "category": "phones",
+      "model": null,
+      "url": "https://waffari.com/product/samsung-galaxy-a17-dual-sim-4g-6gb-128gb-grey-jumia-SA024MP25JJHLNAFAMZ",
+      "image": null,
+      "minPrice": 15099,
+      "currency": "EGP",
+      "storeCount": 1,
+      "offers": [
+        {
+          "store": "jumia",
+          "storeName": "جوميا",
+          "price": 15099,
+          "inStock": true,
+          "url": "https://www.jumia.com.eg/samsung-galaxy-a17-dual-sim-4g-6gb-128gb-grey-135124203.html?utm_source=waffari.com&utm_medium=referral",
+          "checkedAt": "2026-11-29T09:44:16.420Z"
+        }
+      ]
+    },
+    {
+      "id": "jumia-SA024MP3AMG89NAFAMZ",
+      "name": "Samsung Galaxy A17 Dual SIM 4G 6GB - 128GB - Black",
+      "nameEn": "Samsung Galaxy A17 Dual SIM 4G 6GB - 128GB - Black",
+      "brand": "Samsung",
+      "category": "phones",
+      "model": null,
+      "url": "https://waffari.com/product/samsung-galaxy-a17-dual-sim-4g-6gb-128gb-black-jumia-SA024MP3AMG89NAFAMZ",
+      "image": null,
+      "minPrice": 14600,
+      "currency": "EGP",
+      "storeCount": 1,
+      "offers": [
+        {
+          "store": "jumia",
+          "storeName": "جوميا",
+          "price": 14600,
+          "inStock": true,
+          "url": "https://www.jumia.com.eg/galaxy-a17-dual-sim-4g-6gb-128gb-black-samsung-mpg3970941.html?utm_source=waffari.com&utm_medium=referral",
+          "checkedAt": "2026-11-29T09:39:11.443Z"
+        }
+      ]
+    },
+    {
+      "id": "jumia-SA024MP2AB0BTNAFAMZ",
+      "name": "Samsung Galaxy A17 Dual SIM 4G 6GB - 128GB - Light Blue",
+      "nameEn": "Samsung Galaxy A17 Dual SIM 4G 6GB - 128GB - Light Blue",
+      "brand": "Samsung",
+      "category": "phones",
+      "model": null,
+      "url": "https://waffari.com/product/samsung-galaxy-a17-dual-sim-4g-6gb-128gb-light-blue-jumia-SA024MP2AB0BTNAFAMZ",
+      "image": null,
+      "minPrice": 14999,
+      "currency": "EGP",
+      "storeCount": 1,
+      "offers": [
+        {
+          "store": "jumia",
+          "storeName": "جوميا",
+          "price": 14999,
+          "inStock": true,
+          "url": "https://www.jumia.com.eg/samsung-galaxy-a17-dual-sim-4g-6gb-128gb-light-blue-135124283.html?utm_source=waffari.com&utm_medium=referral",
+          "checkedAt": "2026-11-29T09:39:11.443Z"
+        }
+      ]
+    },
+    {
+      "id": "jumia-SA024MP2COQQXNAFAMZ",
+      "name": "Samsung Galaxy A17 Dual SIM 4G 8GB - 256GB - Grey",
+      "nameEn": "Samsung Galaxy A17 Dual SIM 4G 8GB - 256GB - Grey",
+      "brand": "Samsung",
+      "category": "phones",
+      "model": null,
+      "url": "https://waffari.com/product/samsung-galaxy-a17-dual-sim-4g-8gb-256gb-grey-jumia-SA024MP2COQQXNAFAMZ",
+      "image": null,
+      "minPrice": 16888,
+      "currency": "EGP",
+      "storeCount": 1,
+      "offers": [
+        {
+          "store": "jumia",
+          "storeName": "جوميا",
+          "price": 16888,
+          "inStock": true,
+          "url": "https://www.jumia.com.eg/samsung-galaxy-a17-dual-sim-4g-8gb-256gb-grey-135124224.html?utm_source=waffari.com&utm_medium=referral",
+          "checkedAt": "2026-11-29T09:44:16.420Z"
+        }
+      ]
+    },
+    {
+      "id": "jumia-SA024MP31OY5LNAFAMZ",
+      "name": "Samsung Galaxy A17 Dual SIM 4G 8GB - 256GB - Black",
+      "nameEn": "Samsung Galaxy A17 Dual SIM 4G 8GB - 256GB - Black",
+      "brand": "Samsung",
+      "category": "phones",
+      "model": null,
+      "url": "https://waffari.com/product/samsung-galaxy-a17-dual-sim-4g-8gb-256gb-black-jumia-SA024MP31OY5LNAFAMZ",
+      "image": null,
+      "minPrice": 16888,
+      "currency": "EGP",
+      "storeCount": 1,
+      "offers": [
+        {
+          "store": "jumia",
+          "storeName": "جوميا",
+          "price": 16888,
+          "inStock": true,
+          "url": "https://www.jumia.com.eg/galaxy-a17-dual-sim-4g-8gb-256gb-black-samsung-mpg3968961.html?utm_source=waffari.com&utm_medium=referral",
+          "checkedAt": "2026-11-29T09:44:16.420Z"
+        }
+      ]
+    },
+    {
+      "id": "jumia-SA024MP2U0GG9NAFAMZ",
+      "name": "Samsung Galaxy A17 Dual SIM 4G 8GB - 256GB - Light Blue",
+      "nameEn": "Samsung Galaxy A17 Dual SIM 4G 8GB - 256GB - Light Blue",
+      "brand": "Samsung",
+      "category": "phones",
+      "model": null,
+      "url": "https://waffari.com/product/samsung-galaxy-a17-dual-sim-4g-8gb-256gb-light-blue-jumia-SA024MP2U0GG9NAFAMZ",
+      "image": null,
+      "minPrice": 16888,
+      "currency": "EGP",
+      "storeCount": 1,
+      "offers": [
+        {
+          "store": "jumia",
+          "storeName": "جوميا",
+          "price": 16888,
+          "inStock": true,
+          "url": "https://www.jumia.com.eg/samsung-galaxy-a17-dual-sim-4g-8gb-256gb-light-blue-135124317.html?utm_source=waffari.com&utm_medium=referral",
+          "checkedAt": "2026-11-29T09:44:16.420Z"
+        }
+      ]
+    },
+    {
+      "id": "jumia-SA024MP2HG7L5NAFAMZ",
+      "name": "Samsung Galaxy A17 Dual SIM 5G 8GB - 256GB - Blue",
+      "nameEn": "Samsung Galaxy A17 Dual SIM 5G 8GB - 256GB - Blue",
+      "brand": "Samsung",
+      "category": "phones",
+      "model": null,
+      "url": "https://waffari.com/product/samsung-galaxy-a17-dual-sim-5g-8gb-256gb-blue-jumia-SA024MP2HG7L5NAFAMZ",
+      "image": null,
+      "minPrice": 18355,
+      "currency": "EGP",
+      "storeCount": 1,
+      "offers": [
+        {
+          "store": "jumia",
+          "storeName": "جوميا",
+          "price": 18355,
+          "inStock": true,
+          "url": "https://www.jumia.com.eg/galaxy-a17-dual-sim-5g-8gb-256gb-blue-samsung-mpg3965214.html?utm_source=waffari.com&utm_medium=referral",
+          "checkedAt": "2026-11-29T09:41:13.026Z"
+        }
+      ]
+    },
+    {
+      "id": "jumia-SA024MP21YXUXNAFAMZ",
+      "name": "Samsung Galaxy A17 Dual SIM 5G 8GB - 256GB - Grey",
+      "nameEn": "Samsung Galaxy A17 Dual SIM 5G 8GB - 256GB - Grey",
+      "brand": "Samsung",
+      "category": "phones",
+      "model": null,
+      "url": "https://waffari.com/product/samsung-galaxy-a17-dual-sim-5g-8gb-256gb-grey-jumia-SA024MP21YXUXNAFAMZ",
+      "image": null,
+      "minPrice": 18390,
+      "currency": "EGP",
+      "storeCount": 1,
+      "offers": [
+        {
+          "store": "jumia",
+          "storeName": "جوميا",
+          "price": 18390,
+          "inStock": true,
+          "url": "https://www.jumia.com.eg/galaxy-a17-dual-sim-5g-8gb-256gb-grey-samsung-mpg3965241.html?utm_source=waffari.com&utm_medium=referral",
+          "checkedAt": "2026-11-29T09:36:35.963Z"
+        }
+      ]
+    },
+    {
+      "id": "jumia-SA024MP2PSA21NAFAMZ",
+      "name": "Samsung Galaxy A17 Dual SIM 5G 8GB - 256GB - Black",
+      "nameEn": "Samsung Galaxy A17 Dual SIM 5G 8GB - 256GB - Black",
+      "brand": "Samsung",
+      "category": "phones",
+      "model": null,
+      "url": "https://waffari.com/product/samsung-galaxy-a17-dual-sim-5g-8gb-256gb-black-jumia-SA024MP2PSA21NAFAMZ",
+      "image": null,
+      "minPrice": 18355,
+      "currency": "EGP",
+      "storeCount": 1,
+      "offers": [
+        {
+          "store": "jumia",
+          "storeName": "جوميا",
+          "price": 18355,
+          "inStock": true,
+          "url": "https://www.jumia.com.eg/galaxy-a17-dual-sim-5g-8gb-256gb-black-samsung-mpg3968908.html?utm_source=waffari.com&utm_medium=referral",
+          "checkedAt": "2026-11-29T09:44:16.420Z"
+        }
+      ]
+    },
+    {
+      "id": "jumia-SA024MP1X8RX1NAFAMZ",
+      "name": "Samsung Galaxy A17 Dual SIM 4G 128GB 4GB Black",
+      "nameEn": "Samsung Galaxy A17 Dual SIM 4G 128GB 4GB Black",
+      "brand": "Samsung",
+      "category": "phones",
+      "model": null,
+      "url": "https://waffari.com/product/samsung-galaxy-a17-dual-sim-4g-128gb-4gb-black-jumia-SA024MP1X8RX1NAFAMZ",
+      "image": null,
+      "minPrice": 13685,
+      "currency": "EGP",
+      "storeCount": 1,
+      "offers": [
+        {
+          "store": "jumia",
+          "storeName": "جوميا",
+          "price": 13685,
+          "inStock": true,
+          "url": "https://www.jumia.com.eg/samsung-galaxy-a17-dual-sim-4g-128gb-4gb-black-133920361.html?utm_source=waffari.com&utm_medium=referral",
+          "checkedAt": "2026-11-29T09:32:03.953Z"
+        }
+      ]
+    },
+    {
+      "id": "jumia-SA024MP2DKB5HNAFAMZ",
+      "name": "Samsung Galaxy A17 Dual SIM 128GB 4GB RAM 4G LTE Light Blue",
+      "nameEn": "Samsung Galaxy A17 Dual SIM 128GB 4GB RAM 4G LTE Light Blue",
+      "brand": "Samsung",
+      "category": "phones",
+      "model": null,
+      "url": "https://waffari.com/product/samsung-galaxy-a17-dual-sim-128gb-4gb-ram-4g-lte-light-blue-jumia-SA024MP2DKB5HNAFAMZ",
+      "image": null,
+      "minPrice": 13685,
+      "currency": "EGP",
+      "storeCount": 1,
+      "offers": [
+        {
+          "store": "jumia",
+          "storeName": "جوميا",
+          "price": 13685,
+          "inStock": true,
+          "url": "https://www.jumia.com.eg/samsung-galaxy-a17-dual-sim-128gb-4gb-ram-4g-lte-light-blue-133941734.html?utm_source=waffari.com&utm_medium=referral",
+          "checkedAt": "2026-11-29T09:31:37.771Z"
+        }
+      ]
+    },
+    {
+      "id": "jumia-SA024MP1P0421NAFAMZ",
+      "name": "Samsung Galaxy A17 6GB-128GB Mobile Phone Dual SIM 4G - Light Blue",
+      "nameEn": "Samsung Galaxy A17 6GB-128GB Mobile Phone Dual SIM 4G - Light Blue",
+      "brand": "Samsung",
+      "category": "phones",
+      "model": null,
+      "url": "https://waffari.com/product/samsung-galaxy-a17-6gb-128gb-mobile-phone-dual-sim-4g-light-blue-jumia-SA024MP1P0421NAFAMZ",
+      "image": null,
+      "minPrice": 15165,
+      "currency": "EGP",
+      "storeCount": 1,
+      "offers": [
+        {
+          "store": "jumia",
+          "storeName": "جوميا",
+          "price": 15165,
+          "inStock": true,
+          "url": "https://www.jumia.com.eg/samsung-galaxy-a17-6gb-128gb-mobile-phone-dual-sim-4g-light-blue-133816420.html?utm_source=waffari.com&utm_medium=referral",
+          "checkedAt": "2026-11-29T09:41:13.026Z"
+        }
+      ]
+    },
+    {
+      "id": "jumia-SA024MP376WJ1NAFAMZ",
+      "name": "Samsung Galaxy A17 8GB-256GB Mobile Phone Dual SIM 4G - Black",
+      "nameEn": "Samsung Galaxy A17 8GB-256GB Mobile Phone Dual SIM 4G - Black",
+      "brand": "Samsung",
+      "category": "phones",
+      "model": null,
+      "url": "https://waffari.com/product/samsung-galaxy-a17-8gb-256gb-mobile-phone-dual-sim-4g-black-jumia-SA024MP376WJ1NAFAMZ",
+      "image": null,
+      "minPrice": 17600,
+      "currency": "EGP",
+      "storeCount": 1,
+      "offers": [
+        {
+          "store": "jumia",
+          "storeName": "جوميا",
+          "price": 17600,
+          "inStock": true,
+          "url": "https://www.jumia.com.eg/samsung-galaxy-a17-8gb-256gb-mobile-phone-dual-sim-4g-black-133977439.html?utm_source=waffari.com&utm_medium=referral",
+          "checkedAt": "2026-11-29T09:37:32.690Z"
+        }
+      ]
+    },
+    {
+      "id": "jumia-SA024MP2DFJ95NAFAMZ",
+      "name": "Samsung Galaxy A17 5G 8GB Ram / 256GB - Black",
+      "nameEn": "Samsung Galaxy A17 5G 8GB Ram / 256GB - Black",
+      "brand": "Samsung",
+      "category": "phones",
+      "model": null,
+      "url": "https://waffari.com/product/samsung-galaxy-a17-5g-8gb-ram-256gb-black-jumia-SA024MP2DFJ95NAFAMZ",
+      "image": null,
+      "minPrice": 19100,
+      "currency": "EGP",
+      "storeCount": 1,
+      "offers": [
+        {
+          "store": "jumia",
+          "storeName": "جوميا",
+          "price": 19100,
+          "inStock": true,
+          "url": "https://www.jumia.com.eg/samsung-galaxy-a17-5g-8gb-ram-256gb-black-135129434.html?utm_source=waffari.com&utm_medium=referral",
+          "checkedAt": "2026-11-23T14:00:14.621Z"
+        }
+      ]
+    },
+    {
+      "id": "jumia-SA024MP1NNP8XNAFAMZ",
+      "name": "Samsung Galaxy A17 8GB Ram / 256GB - Black",
+      "nameEn": "Samsung Galaxy A17 8GB Ram / 256GB - Black",
+      "brand": "Samsung",
+      "category": "phones",
+      "model": null,
+      "url": "https://waffari.com/product/samsung-galaxy-a17-8gb-ram-256gb-black-jumia-SA024MP1NNP8XNAFAMZ",
+      "image": null,
+      "minPrice": 17599,
+      "currency": "EGP",
+      "storeCount": 1,
+      "offers": [
+        {
+          "store": "jumia",
+          "storeName": "جوميا",
+          "price": 17599,
+          "inStock": true,
+          "url": "https://www.jumia.com.eg/samsung-galaxy-a17-8gb-ram-256gb-black-135130200.html?utm_source=waffari.com&utm_medium=referral",
+          "checkedAt": "2026-11-29T09:39:11.443Z"
+        }
+      ]
+    },
+    {
+      "id": "jumia-SA024MP2E8P5TNAFAMZ",
+      "name": "Samsung Galaxy A17 Dual SIM, 256GB, 8GB RAM, 4G - Gray",
+      "nameEn": "Samsung Galaxy A17 Dual SIM, 256GB, 8GB RAM, 4G - Gray",
+      "brand": "Samsung",
+      "category": "phones",
+      "model": null,
+      "url": "https://waffari.com/product/samsung-galaxy-a17-dual-sim-256gb-8gb-ram-4g-gray-jumia-SA024MP2E8P5TNAFAMZ",
+      "image": null,
+      "minPrice": 17499,
+      "currency": "EGP",
+      "storeCount": 1,
+      "offers": [
+        {
+          "store": "jumia",
+          "storeName": "جوميا",
+          "price": 17499,
+          "inStock": true,
+          "url": "https://www.jumia.com.eg/samsung-galaxy-a17-dual-sim-256gb-8gb-ram-4g-gray-133825844.html?utm_source=waffari.com&utm_medium=referral",
+          "checkedAt": "2026-11-29T09:36:35.963Z"
+        }
+      ]
+    },
+    {
+      "id": "jumia-SA024MP1YXC3PNAFAMZ",
+      "name": "Samsung Galaxy A17 128 GB 6 GB 5G Dual SIM Black",
+      "nameEn": "Samsung Galaxy A17 128 GB 6 GB 5G Dual SIM Black",
+      "brand": "Samsung",
+      "category": "phones",
+      "model": null,
+      "url": "https://waffari.com/product/samsung-galaxy-a17-128-gb-6-5g-dual-sim-black-jumia-SA024MP1YXC3PNAFAMZ",
+      "image": null,
+      "minPrice": 15335,
+      "currency": "EGP",
+      "storeCount": 1,
+      "offers": [
+        {
+          "store": "jumia",
+          "storeName": "جوميا",
+          "price": 15335,
+          "inStock": true,
+          "url": "https://www.jumia.com.eg/samsung-galaxy-a17-128-gb-6-gb-5g-dual-sim-black-135482191.html?utm_source=waffari.com&utm_medium=referral",
+          "checkedAt": "2026-11-29T09:44:16.420Z"
+        }
+      ]
+    },
+    {
+      "id": "jumia-SA024MP2D6CRDNAFAMZ",
+      "name": "Samsung Galaxy A17 Dual SIM, 256GB, 8GB RAM, 4G LTE - Black",
+      "nameEn": "Samsung Galaxy A17 Dual SIM, 256GB, 8GB RAM, 4G LTE - Black",
+      "brand": "Samsung",
+      "category": "phones",
+      "model": null,
+      "url": "https://waffari.com/product/samsung-galaxy-a17-dual-sim-256gb-8gb-ram-4g-lte-black-jumia-SA024MP2D6CRDNAFAMZ",
+      "image": null,
+      "minPrice": 17499,
+      "currency": "EGP",
+      "storeCount": 1,
+      "offers": [
+        {
+          "store": "jumia",
+          "storeName": "جوميا",
+          "price": 17499,
+          "inStock": true,
+          "url": "https://www.jumia.com.eg/samsung-galaxy-a17-dual-sim-256gb-8gb-ram-4g-lte-black-133836034.html?utm_source=waffari.com&utm_medium=referral",
+          "checkedAt": "2026-11-29T09:36:35.963Z"
+        }
+      ]
+    },
+    {
+      "id": "scr-milanstores-com-samsung-galaxy-a17-dual-sim-128gb-6gb-ram-4g",
+      "name": "Samsung Galaxy A17 | 128GB | RAM 6GB",
+      "nameEn": "Samsung Galaxy A17 | 128GB | RAM 6GB",
+      "brand": "Milan",
+      "category": "phones",
+      "model": null,
+      "url": "https://waffari.com/product/milan-samsung-galaxy-a17-128gb-ram-6gb-scr-milanstores-com-samsung-galaxy-a17-dual-sim-128gb-6gb-ram-4g",
+      "image": null,
+      "minPrice": 14700,
+      "currency": "EGP",
+      "storeCount": 1,
+      "offers": [
+        {
+          "store": "scr-milanstores-com",
+          "storeName": "Milan Store",
+          "price": 14700,
+          "inStock": true,
+          "url": "https://milanstores.com/product/samsung-galaxy-a17-dual-sim-128gb-6gb-ram-4g/?utm_source=waffari.com&utm_medium=referral",
+          "checkedAt": "2026-11-28T22:02:59.433Z"
+        }
+      ]
+    }
+  ]
+}

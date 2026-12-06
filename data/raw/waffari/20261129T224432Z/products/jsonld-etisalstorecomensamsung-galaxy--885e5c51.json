@@ -1,0 +1,23 @@
+{
+  "id": "jsonld-etisalstorecomensamsung-galaxy--885e5c51",
+  "name": "Samsung Galaxy A17 4GB RAM 128GB - Black",
+  "nameEn": "Samsung Galaxy A17 4GB RAM 128GB - Black",
+  "brand": "Samsung",
+  "category": "phones",
+  "model": "8806097657439",
+  "url": "https://waffari.com/product/samsung-galaxy-a17-4gb-ram-128gb-black-jsonld-etisalstorecomensamsung-galaxy--885e5c51",
+  "image": "https://cdn.supercommerce.io/etisal-store/uploads/2-samsung-galaxy-a17-black-1759572722.webp",
+  "minPrice": 18355,
+  "currency": "EGP",
+  "storeCount": 1,
+  "offers": [
+    {
+      "store": "etisalstore",
+      "storeName": "etisalstore.com",
+      "price": 18355,
+      "inStock": true,
+      "url": "https://etisalstore.com/en/samsung-galaxy-a17-8gb-ram-256gb-black?utm_source=waffari.com&utm_medium=referral",
+      "checkedAt": "2026-11-28T15:49:50.543Z"
+    }
+  ]
+}
