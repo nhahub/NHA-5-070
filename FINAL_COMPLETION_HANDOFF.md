@@ -10,6 +10,8 @@
 - Mandatory RAM, storage, and network requirements reject listings whose titles do not provide enough evidence to confirm the requirement.
 - The UI labels retailer results as unverified discoveries and tells users to confirm variant, seller, stock, and checkout price.
 - The retailer adapter validates positive EGP prices and HTTPS URLs, excludes aggregator-relayed results, reports provider errors distinctly, and caches successful queries for 15 minutes.
+- Provider setup now correctly uses the scraper source bundled in the ZIP instead of attempting to clone into a non-empty directory.
+- Product comparison supports mixed live-discovery and catalog IDs while keeping unverified discovery prices separate from verified prices.
 - Multi-turn integration tests cover budget/preference retention, search-to-compare flow, session isolation, and truthful search-mode reporting.
 - Existing Waffari commercial-isolation and merchant-verification safeguards remain in the project.
 
