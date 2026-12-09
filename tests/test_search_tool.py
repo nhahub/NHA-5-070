@@ -272,3 +272,62 @@ def test_exact_model_match_rejects_other_model_number():
         "Samsung Galaxy A17 4G",
         "Samsung Galaxy A18 4G 8GB RAM 256GB",
     )
+
+
+def test_live_washing_machine_discovery_uses_washer_specifications(monkeypatch):
+    monkeypatch.setattr(
+        search_tool,
+        "search_free_retail_prices",
+        lambda query: {
+            "provider": "test-provider",
+            "price_status": "unverified_discovery",
+            "sources": [],
+            "listings": [{
+                "store": "Noon",
+                "title": "Toshiba Front Load Washing Machine 9 kg with 6 kg Drying TWD-BM100GF4EG(MK)",
+                "price": 27787,
+                "currency": "EGP",
+                "url": "https://example.com/toshiba-washer",
+            }],
+        },
+    )
+    results = search_tool.search_products(query="Toshiba washing machine 9 kg", top_n=5)
+
+    assert len(results) == 1
+    item = results[0]
+    assert item["category"] == "washing_machine"
+    assert item["capacity_kg"] == 9
+    assert item["dryer_capacity_kg"] == 6
+    assert item["loading_type"] == "Front load"
+    assert item["ram_gb"] is None
+    assert item["storage_gb"] is None
+    assert item["network"] is None
+    assert item["price"] is None
+    assert item["market_price_discovery"][0]["price"] == 27787
+
+
+def test_live_top_load_washer_does_not_infer_dryer_capacity(monkeypatch):
+    monkeypatch.setattr(
+        search_tool,
+        "search_free_retail_prices",
+        lambda query: {
+            "provider": "test-provider",
+            "price_status": "unverified_discovery",
+            "sources": [],
+            "listings": [{
+                "store": "Noon",
+                "title": "Toshiba Top Load Washing Machine 9 KG Grey AW-J900DUPEG-MK",
+                "price": 15263,
+                "currency": "EGP",
+                "url": "https://example.com/toshiba-top-load",
+            }],
+        },
+    )
+    results = search_tool.search_products(query="Toshiba washing machine 9 kg", top_n=5)
+
+    assert len(results) == 1
+    item = results[0]
+    assert item["category"] == "washing_machine"
+    assert item["capacity_kg"] == 9
+    assert item["dryer_capacity_kg"] is None
+    assert item["loading_type"] == "Top load"

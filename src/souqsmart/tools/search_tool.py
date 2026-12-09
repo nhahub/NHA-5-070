@@ -164,13 +164,56 @@ def _listing_matches_explicit_model(query: str | None, title: str) -> bool:
     return _model_identity(title) == requested_identity
 
 def _parse_listing_specs(title: str) -> dict[str, Any]:
+    """Extract category-appropriate specifications from a retailer title.
+
+    Unknown specifications remain None; title parsing is not treated as
+    independent merchant verification.
+    """
     text = str(title or "")
+    is_washer = bool(re.search(r"(?i)washing\s*machine|\bwasher\b|غسالة", text))
+    if is_washer:
+        capacities = re.findall(r"(?i)(\d{1,2}(?:\.\d+)?)\s*kg\b", text)
+        dryer_match = re.search(
+            r"(?i)(?:dry(?:er|ing)?|\bdry\b)[^0-9]{0,12}(\d{1,2}(?:\.\d+)?)\s*kg\b"
+            r"|(\d{1,2}(?:\.\d+)?)\s*kg\s*(?:dry(?:er|ing)?|\bdry\b)",
+            text,
+        )
+        loading_type = (
+            "Front load" if re.search(r"(?i)front[ -]?load", text)
+            else "Top load" if re.search(r"(?i)top[ -]?load", text)
+            else None
+        )
+        spin_match = re.search(r"(?i)(\d{3,4})\s*(?:rpm|r\.?p\.?m\.?)", text)
+        return {
+            "category": "washing_machine",
+            "capacity_kg": float(capacities[0]) if capacities else None,
+            "dryer_capacity_kg": (
+                float(next(group for group in dryer_match.groups() if group))
+                if dryer_match else None
+            ),
+            "loading_type": loading_type,
+            "spin_speed_rpm": int(spin_match.group(1)) if spin_match else None,
+            "ram_gb": None,
+            "storage_gb": None,
+            "network": None,
+        }
+
     ram = re.search(r"(?i)(\d{1,2})\s*GB\s*RAM|RAM\s*(\d{1,2})\s*GB", text)
     storage = re.search(r"(?i)(\d{2,4})\s*GB(?!\s*RAM)", text)
     ram_gb = int(next(group for group in ram.groups() if group)) if ram else None
     storage_gb = int(storage.group(1)) if storage else None
     network = "5G" if re.search(r"(?i)\b5\s*G\b", text) else ("4G" if re.search(r"(?i)\b4\s*G\b", text) else None)
-    return {"ram_gb": ram_gb, "storage_gb": storage_gb, "network": network}
+    category = "smartphone" if re.search(r"(?i)\b(phone|smartphone|mobile|iphone|galaxy)\b", text) else None
+    return {
+        "category": category,
+        "ram_gb": ram_gb,
+        "storage_gb": storage_gb,
+        "network": network,
+        "capacity_kg": None,
+        "dryer_capacity_kg": None,
+        "loading_type": None,
+        "spin_speed_rpm": None,
+    }
 
 def _live_retailer_search(
     query: str, top_n: int, budget: float | None,
@@ -210,7 +253,6 @@ def _live_retailer_search(
             "name": title,
             "title": title,
             "brand": None,
-            "category": None,
             **specs,
             "price": None,
             "currency": listing.get("currency", "EGP"),

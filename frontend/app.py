@@ -90,6 +90,49 @@ def product_key(product: dict) -> str | None:
     return str(key) if key else None
 
 
+def product_specifications(product: dict) -> list[tuple[str, str]]:
+    """Return only meaningful, category-appropriate specifications."""
+    title = product_name(product).lower()
+    category = str(product.get("category") or "").lower()
+    if category in {"washing_machine", "washing machine", "washer"} or any(
+        token in title for token in ("washing machine", "washer", "غسالة")
+    ):
+        fields = (
+            ("Capacity", product.get("capacity_kg"), " kg"),
+            ("Dryer capacity", product.get("dryer_capacity_kg"), " kg"),
+            ("Loading type", product.get("loading_type"), ""),
+            ("Spin speed", product.get("spin_speed_rpm"), " RPM"),
+        )
+    elif category in {"smartphone", "phone", "mobile"} or any(
+        token in title for token in ("phone", "smartphone", "iphone", "galaxy")
+    ):
+        fields = (
+            ("RAM", product.get("ram_gb"), " GB"),
+            ("Storage", product.get("storage_gb"), " GB"),
+            ("Network", product.get("network"), ""),
+        )
+    else:
+        fields = tuple(
+            (label, product.get(key), suffix)
+            for label, key, suffix in (
+                ("RAM", "ram_gb", " GB"),
+                ("Storage", "storage_gb", " GB"),
+                ("Network", "network", ""),
+            )
+        )
+
+    result = []
+    for label, value, suffix in fields:
+        if value in (None, "", "Not specified"):
+            continue
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            rendered = f"{value:g}{suffix}"
+        else:
+            rendered = f"{value}{suffix}"
+        result.append((label, rendered))
+    return result
+
+
 def count_products(tool_results: list[dict]) -> int:
     return sum(
         len(item.get("results") or [])
@@ -358,18 +401,22 @@ def ask_agent(message: str, _retry_on_expired: bool = True) -> None:
 # ---------- Reusable UI ----------
 def render_product_card(product: dict) -> None:
     pid = product_key(product) or "Not specified"
-    network = product.get("network") or "Not specified"
     price = product.get("price")
+    specs = product_specifications(product)
+    specs_html = (
+        '<div class="specs">' + "".join(
+            f'<div class="spec"><div class="spec-k">{esc(label)}</div>'
+            f'<div class="spec-v">{esc(value)}</div></div>'
+            for label, value in specs
+        ) + "</div>"
+        if specs else ""
+    )
 
     with st.container(border=True):
         st.markdown(
             f'<div class="p-name">{esc(product_name(product))}</div>'
             f'<div class="p-id">Product ID: {esc(pid)}</div>'
-            f'<div class="specs">'
-            f'<div class="spec"><div class="spec-k">RAM</div><div class="spec-v">{esc(spec_text(product.get("ram_gb"), " GB"))}</div></div>'
-            f'<div class="spec"><div class="spec-k">Storage</div><div class="spec-v">{esc(spec_text(product.get("storage_gb"), " GB"))}</div></div>'
-            f'<div class="spec"><div class="spec-k">Network</div><div class="spec-v">{esc(network)}</div></div>'
-            f"</div>",
+            f'{specs_html}',
             unsafe_allow_html=True,
         )
 
@@ -508,15 +555,24 @@ def render_summary() -> None:
             product = products[0]
             st.markdown(f'<b>{esc(product_name(product))}</b>', unsafe_allow_html=True)
             st.caption(product_key(product) or "Product")
-            st.markdown(
-                f'<div class="kv"><span>RAM</span><span>{esc(spec_text(product.get("ram_gb"), " GB"))}</span></div>'
-                f'<div class="kv"><span>Storage</span><span>{esc(spec_text(product.get("storage_gb"), " GB"))}</span></div>'
-                f'<div class="kv"><span>Network</span><span>{esc(product.get("network") or "—")}</span></div>',
-                unsafe_allow_html=True,
-            )
+            summary_specs = product_specifications(product)
+            if summary_specs:
+                st.markdown(
+                    "".join(
+                        f'<div class="kv"><span>{esc(label)}</span><span>{esc(value)}</span></div>'
+                        for label, value in summary_specs
+                    ),
+                    unsafe_allow_html=True,
+                )
             st.write("")
+            discoveries = [
+                offer for offer in (product.get("market_price_discovery") or [])
+                if isinstance(offer, dict) and offer.get("price") not in (None, "")
+            ]
             if product.get("price") is None:
-                st.warning("Current offer unavailable")
+                st.warning("No verified current offer")
+                if discoveries:
+                    st.caption("Unverified retailer price discovery found; checkout price and stock are not confirmed.")
             else:
                 st.success(money(product.get("price")))
             if len(products) > 1:

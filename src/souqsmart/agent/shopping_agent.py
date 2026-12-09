@@ -559,6 +559,19 @@ DATA ACCURACY:
 7. Do not assume that a product's specifications are identical
    across different variants.
 
+RETAILER DISCOVERY LANGUAGE:
+
+1. A retailer-page discovery means a product listing was found; it does not
+   establish that the item is currently in stock or purchasable.
+2. For live_retailer_discovery results, say "products/listings discovered"
+   rather than "available products", "available offers", or "in stock".
+3. State that discovered prices are unverified and must be checked on the
+   retailer page, including seller, variant, stock, and checkout price.
+4. Never describe a discovered retailer price as a verified current offer.
+5. If a product has no verified price but has market_price_discovery entries,
+   explain both facts without contradiction: a retailer listing and indicative
+   price were discovered, but no verified current offer is available.
+
 PRICE FRESHNESS:
 
 1. A catalog price is not necessarily a live price.
