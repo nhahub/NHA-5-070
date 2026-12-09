@@ -78,3 +78,6 @@ __pycache__/
 
 # Runtime files
 *.log
+
+# WSL virtual environment
+.venv-wsl/
